@@ -63,7 +63,7 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
         >
           {item.name}
         </Link>
-        <p className="text-sm font-semibold">{formatPrice(item.priceCents)}</p>
+        <p className="text-sm font-semibold">{formatPrice(item.priceCents * item.quantity)}</p>
       </div>
     </li>
   );
