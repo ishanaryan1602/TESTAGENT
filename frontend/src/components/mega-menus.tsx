@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 import { Package } from 'lucide-react';
 import { NavigationMenuLink } from '@/components/ui/navigation-menu';
+import { cn } from '@/lib/utils';
 import type { Product } from '@/features/products/types';
 import {
   platformGroups,
@@ -60,7 +62,16 @@ function Panel({
   );
 }
 
-const WIDE = 'grid w-[min(64rem,calc(100vw-2rem))] gap-4 p-4 lg:grid-cols-[1fr_1fr_1fr]';
+/** Every menu is as wide as the window. Its content stays in a column that lines up with the page. */
+function MegaMenu({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <div className="w-screen">
+      <div className={cn('mx-auto max-w-6xl p-4', className)}>{children}</div>
+    </div>
+  );
+}
+
+const WIDE = 'grid gap-4 lg:grid-cols-[1fr_1fr_1fr]';
 
 export function ProductsMenu({ products }: { products: Product[] }) {
   const items = products.map<NavItem>((product) => ({
@@ -72,7 +83,7 @@ export function ProductsMenu({ products }: { products: Product[] }) {
   const first = products[0];
 
   return (
-    <div className={WIDE}>
+    <MegaMenu className={WIDE}>
       <ul className="grid gap-1 sm:grid-cols-2 lg:col-span-2">
         {items.map((item) => (
           <li key={item.href}>
@@ -88,13 +99,13 @@ export function ProductsMenu({ products }: { products: Product[] }) {
           linkLabel="View all products"
         />
       )}
-    </div>
+    </MegaMenu>
   );
 }
 
 export function SolutionsMenu() {
   return (
-    <div className="w-[min(64rem,calc(100vw-2rem))] space-y-4 p-4">
+    <MegaMenu className="space-y-4">
       <ul className="grid gap-4 md:grid-cols-2">
         {solutionsBanners.map((banner) => (
           <li key={banner.title}>
@@ -133,13 +144,13 @@ export function SolutionsMenu() {
           </li>
         ))}
       </ul>
-    </div>
+    </MegaMenu>
   );
 }
 
 export function PlatformMenu() {
   return (
-    <div className={WIDE}>
+    <MegaMenu className={WIDE}>
       {platformGroups.map((group) => (
         <div key={group.label} className="space-y-1">
           <p className="text-muted-foreground px-3 text-xs">{group.label}</p>
@@ -158,6 +169,6 @@ export function PlatformMenu() {
         href="#"
         linkLabel="See what's new"
       />
-    </div>
+    </MegaMenu>
   );
 }
