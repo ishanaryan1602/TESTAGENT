@@ -18,6 +18,8 @@ export interface Product {
   imageUrl: string | null;
   /** The price before a discount, shown struck through next to priceCents. */
   compareAtPriceCents: number | null;
+  /** The "About this item" bullet points. */
+  highlights: string[];
   images: string[];
   colors: ProductColor[];
   sections: ProductSection[];

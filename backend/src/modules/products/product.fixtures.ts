@@ -8,6 +8,7 @@ export function productFixture(
     description: '',
     imageUrl: null,
     compareAtPriceCents: null,
+    highlights: [],
     images: [],
     colors: [],
     sections: [],

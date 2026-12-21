@@ -44,6 +44,12 @@ const sections = ({ design, dimensions, weight, details, care }: Details) => [
 const products = [
   {
     name: 'Classic Tee',
+    highlights: [
+      'Soft combed cotton that stays comfortable all day',
+      'Relaxed fit with dropped shoulders and a slightly longer body',
+      'Pre-washed to limit shrinking after the first wash',
+      'Taped neck seam that keeps its shape wash after wash',
+    ],
     description: 'Soft cotton t-shirt in a relaxed fit.',
     priceCents: 129900,
     compareAtPriceCents: 159900,
@@ -66,6 +72,12 @@ const products = [
   },
   {
     name: 'Canvas Backpack',
+    highlights: [
+      'Padded sleeve that fits a 15 inch laptop',
+      'Waxed cotton canvas that sheds light rain',
+      'Two side pockets for a bottle and an umbrella',
+      'Metal zips and reinforced shoulder straps',
+    ],
     description: 'Everyday backpack with a padded laptop sleeve.',
     priceCents: 249900,
     compareAtPriceCents: null,
@@ -87,6 +99,12 @@ const products = [
   },
   {
     name: 'Running Shoes',
+    highlights: [
+      'Cushioned midsole for longer runs on the road',
+      'Breathable knit upper that keeps feet cool',
+      'Rubber outsole with a grip pattern for wet roads',
+      'Rocker-shaped sole for a smooth stride',
+    ],
     description: 'Lightweight shoes with a cushioned sole.',
     priceCents: 399900,
     compareAtPriceCents: 449900,
@@ -109,6 +127,12 @@ const products = [
   },
   {
     name: 'Steel Water Bottle',
+    highlights: [
+      'Double-wall steel keeps drinks cold for 24 hours and hot for 12',
+      'Silicone-sealed cap that does not leak in a bag',
+      '750 ml capacity with a wide mouth for ice',
+      'Loop cap that clips to a bag or belt',
+    ],
     description: 'Insulated bottle that keeps drinks cold for 24 hours.',
     priceCents: 79900,
     compareAtPriceCents: null,
@@ -130,6 +154,13 @@ const products = [
   },
   {
     name: 'Wireless Earbuds',
+    highlights: [
+      'Active noise reduction for trains, offices and streets',
+      '8 hours of playback and 24 more from the charging case',
+      'Bluetooth 5.3 for a steady connection',
+      'Splash resistant for workouts and light rain',
+      'USB-C charging',
+    ],
     description: 'Bluetooth earbuds with a charging case.',
     priceCents: 299900,
     compareAtPriceCents: 349900,
@@ -151,6 +182,13 @@ const products = [
   },
   {
     name: 'Desk Lamp',
+    highlights: [
+      'Five brightness levels set with a touch strip',
+      'Three colour temperatures from warm to daylight',
+      'Flexible neck that bends over a desk or a page',
+      'Weighted base that stays put',
+      'Low-profile design that suits small desks',
+    ],
     description: 'Dimmable LED lamp with a flexible neck.',
     priceCents: 149900,
     compareAtPriceCents: null,
