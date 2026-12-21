@@ -33,7 +33,7 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
   return (
     // The pictures run to the edges of the page, so they cancel the padding of the main area.
     <div className="-mx-4 -mt-4 space-y-12">
-      <div className="space-y-1">
+      <div>
         <Hero
           banners={[
             {

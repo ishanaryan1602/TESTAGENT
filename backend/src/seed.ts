@@ -3,7 +3,6 @@ import { createPrisma } from './shared/prisma';
 
 // A one-off script, so it talks to Prisma directly instead of going through the module repositories.
 
-// Free photos from Pexels, in the order of the products below.
 const BRAND = 'Linden & Co.';
 
 // Landscape photos only. Every id is used once, so no picture repeats across products.
@@ -12,7 +11,6 @@ const PHOTO_IDS = [
   [15, 16, 17, 18],
   [19, 28, 29, 37],
   [38, 42, 43, 47],
-  [48, 49, 54, 56],
   [58, 59, 62, 63],
 ] as const;
 
@@ -167,35 +165,6 @@ const products = [
     }),
   },
   {
-    name: 'Wireless Earbuds',
-    category: 'Electronics',
-    highlights: [
-      'Active noise reduction for trains, offices and streets',
-      '8 hours of playback and 24 more from the charging case',
-      'Bluetooth 5.3 for a steady connection',
-      'Splash resistant for workouts and light rain',
-      'USB-C charging',
-    ],
-    description: 'Bluetooth earbuds with a charging case.',
-    priceCents: 299900,
-    compareAtPriceCents: 349900,
-    imageUrl: pictures(5)[0],
-    images: pictures(5),
-    colors: [
-      { name: 'Graphite', hex: '#33363b' },
-      { name: 'Pearl', hex: '#ecebe6' },
-    ],
-    sections: sections({
-      design:
-        'Small in-ear buds that sit flush, with a case that fits in a coin pocket and charges over USB-C.',
-      dimensions: 'Case 52 x 48 x 24 mm',
-      weight: '48 g with case',
-      details:
-        'Bluetooth 5.3, active noise reduction, and 8 hours of playback with 24 more from the case.',
-      care: 'Splash resistant, not waterproof. Wipe the buds with a dry cloth and keep the charging contacts clean.',
-    }),
-  },
-  {
     name: 'Desk Lamp',
     category: 'Home',
     highlights: [
@@ -208,8 +177,8 @@ const products = [
     description: 'Dimmable LED lamp with a flexible neck.',
     priceCents: 149900,
     compareAtPriceCents: null,
-    imageUrl: pictures(6)[0],
-    images: pictures(6),
+    imageUrl: pictures(5)[0],
+    images: pictures(5),
     colors: [
       { name: 'White', hex: '#f2f2ef' },
       { name: 'Brass', hex: '#b08d57' },
@@ -239,6 +208,11 @@ async function main(): Promise<void> {
     for (const coupon of coupons) {
       await prisma.coupon.upsert({ where: { code: coupon.code }, update: coupon, create: coupon });
     }
+    // The shop no longer sells earbuds. Keep the product if an order already uses it.
+    await prisma.product.deleteMany({
+      where: { name: 'Wireless Earbuds', orderItems: { none: {} } },
+    });
+
     // Match by name, so running the seed twice updates products and never duplicates them.
     for (const product of products) {
       const { count } = await prisma.product.updateMany({

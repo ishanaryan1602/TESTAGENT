@@ -9,7 +9,7 @@ interface Tile {
 /** Two pictures side by side across the page. */
 export function DuoBanner({ tiles }: { tiles: [Tile, Tile] }) {
   return (
-    <section aria-label="Categories" className="grid gap-1 md:grid-cols-2">
+    <section aria-label="Categories" className="grid md:grid-cols-2">
       {tiles.map((tile) => (
         <Link
           key={tile.title}
