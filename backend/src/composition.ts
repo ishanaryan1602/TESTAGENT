@@ -6,9 +6,15 @@ import { PrismaAuthRepository } from './modules/auth/auth.repository';
 import { createAuthRouter } from './modules/auth/auth.router';
 import { BcryptPasswordHasher, JwtTokenService } from './modules/auth/auth.security';
 import { AuthService } from './modules/auth/auth.service';
+import { CouponService } from './modules/coupons/coupon.service';
+import { PrismaCouponRepository } from './modules/coupons/coupon.repository';
 import { HealthController } from './modules/health/health.controller';
 import { createHealthRouter } from './modules/health/health.router';
 import { HealthService } from './modules/health/health.service';
+import { OrderController } from './modules/orders/order.controller';
+import { PrismaOrderRepository } from './modules/orders/order.repository';
+import { createOrderRouter } from './modules/orders/order.router';
+import { OrderService } from './modules/orders/order.service';
 import { ProductController } from './modules/products/product.controller';
 import { PrismaProductRepository } from './modules/products/product.repository';
 import { createProductRouter } from './modules/products/product.router';
@@ -40,10 +46,16 @@ export function composeApp(): Composed {
   const productService = new ProductService(new PrismaProductRepository(prisma));
   const productController = new ProductController(productService);
 
+  const couponService = new CouponService(new PrismaCouponRepository(prisma));
+
+  const orderService = new OrderService(new PrismaOrderRepository(prisma), productService, couponService);
+  const orderController = new OrderController(orderService);
+
   const v1Router = createV1Router({
     health: createHealthRouter(healthController),
     auth: createAuthRouter(authController, authenticate),
     products: createProductRouter(productController),
+    orders: createOrderRouter(orderController, authenticate),
   });
 
   const app = createApp({
