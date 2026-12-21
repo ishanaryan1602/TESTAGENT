@@ -1,3 +1,14 @@
+export interface ProductColor {
+  name: string;
+  hex: string;
+}
+
+export interface ProductSection {
+  title: string;
+  description: string;
+  rows: { label: string; value: string }[];
+}
+
 /** A product exactly as the API sends it. If the API renames a field, it breaks here. */
 export interface ApiProduct {
   id: string;
@@ -5,6 +16,10 @@ export interface ApiProduct {
   description: string;
   priceCents: number;
   imageUrl: string | null;
+  compareAtPriceCents: number | null;
+  images: string[];
+  colors: ProductColor[];
+  sections: ProductSection[];
 }
 
 /** A product as the UI uses it. */
@@ -15,4 +30,9 @@ export interface Product {
   priceCents: number;
   imageUrl: string;
   priceLabel: string;
+  /** The old price, shown struck through, or null when the product is not discounted. */
+  compareAtPriceLabel: string | null;
+  images: string[];
+  colors: ProductColor[];
+  sections: ProductSection[];
 }

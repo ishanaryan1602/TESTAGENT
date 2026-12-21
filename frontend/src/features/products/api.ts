@@ -9,13 +9,19 @@ import type { ApiProduct, Product } from './types';
 const placeholderImage = (id: string) => `https://avatar.vercel.sh/${id}`;
 
 export function toProduct(product: ApiProduct): Product {
+  const imageUrl = product.imageUrl ?? placeholderImage(product.id);
   return {
     id: product.id,
     name: product.name,
     description: product.description,
     priceCents: product.priceCents,
-    imageUrl: product.imageUrl ?? placeholderImage(product.id),
+    imageUrl,
     priceLabel: formatPrice(product.priceCents),
+    compareAtPriceLabel:
+      product.compareAtPriceCents === null ? null : formatPrice(product.compareAtPriceCents),
+    images: product.images.length > 0 ? product.images : [imageUrl],
+    colors: product.colors,
+    sections: product.sections,
   };
 }
 
