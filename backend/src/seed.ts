@@ -30,6 +30,15 @@ const sections = ({ design, dimensions, weight, details, care }: Details) => [
   },
   { title: 'Product Details', description: details, rows: [] },
   { title: 'Materials & Care', description: care, rows: [] },
+  {
+    title: 'Shipping & Returns',
+    description: 'Orders leave our warehouse within one working day.',
+    rows: [
+      { label: 'Delivery', value: '3 to 5 working days' },
+      { label: 'Returns', value: 'Free within 7 days' },
+      { label: 'Warranty', value: '1 year' },
+    ],
+  },
 ];
 
 const products = [
