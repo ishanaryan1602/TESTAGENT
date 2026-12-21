@@ -71,6 +71,7 @@ Browser -> Next.js (pages + BFF route handlers) -> Express API -> Postgres
 - A module uses another module only through its service, never its repository.
 - Use OOP: classes with constructor injection, wired in one composition file.
 - Shared code lives in `src/shared/` (config, logger, errors, middleware, response helpers).
+- `src/composition.ts` creates and connects the classes. `src/app.ts` builds the Express app. `src/api/v1/index.ts` mounts each module's router. `src/server.ts` starts it.
  
 **API**
 - Version every route under `/api/v1`. Add `v2` only for breaking changes.
@@ -113,13 +114,16 @@ Browser -> Next.js (pages + BFF route handlers) -> Express API -> Postgres
 }
 ```
  
-**Request log line** (info)
+**Request log line** (info, one per request, written after the response is sent)
 ```json
-{"timestamp":"2026-12-21T04:35:12.102Z","level":"info","service":"backend","module":"http","requestId":"b7f3c2e1-5d4a-4c1e-9a2b-8f6d0e3a1c77","method":"POST","route":"/api/v1/orders","statusCode":201,"durationMs":48}
+{"timestamp":"2026-12-21T05:12:28.960Z","level":"info","service":"backend","module":"http","requestId":"b7f3c2e1-5d4a-4c1e-9a2b-8f6d0e3a1c77","message":"request completed","method":"POST","route":"/api/v1/orders","statusCode":201,"durationMs":48}
 ```
  
-**Error log line** (error, one line per error, logged once)
+**Error log line** (5xx is `error` with a stack trace, 4xx is `warn` without one; logged once by the error handler)
 ```json
-{"timestamp":"2026-12-21T04:36:40.481Z","level":"error","service":"backend","module":"orders","requestId":"c91a0d44-27be-4f0a-8d35-1e6b7a9f2c10","method":"POST","route":"/api/v1/orders","statusCode":500,"code":"INTERNAL_ERROR","message":"Cannot read properties of undefined (reading 'code')","stack":"TypeError: Cannot read properties of undefined (reading 'code')\n    at OrderService.applyCoupon (backend/src/modules/orders/order.service.ts:42:31)\n    at OrderService.create (backend/src/modules/orders/order.service.ts:25:12)"}
+{"timestamp":"2026-12-21T05:13:40.481Z","level":"error","service":"backend","module":"orders","requestId":"c91a0d44-27be-4f0a-8d35-1e6b7a9f2c10","message":"Cannot read properties of undefined (reading 'code')","method":"POST","route":"/api/v1/orders","statusCode":500,"code":"INTERNAL_ERROR","stack":"TypeError: Cannot read properties of undefined (reading 'code')
+    at OrderService.applyCoupon (backend/src/modules/orders/order.service.ts:42:31)
+    at OrderService.create (backend/src/modules/orders/order.service.ts:25:12)"}
 ```
+A failed request writes two lines with the same `requestId`: the error line above and then its `request completed` line. `route` is the route pattern (`/api/v1/products/:id`), not the raw URL.
  
