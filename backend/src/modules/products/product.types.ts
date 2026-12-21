@@ -3,6 +3,7 @@ export interface Product {
   name: string;
   description: string;
   priceCents: number;
+  imageUrl: string | null;
 }
 
 export interface ProductRepository {

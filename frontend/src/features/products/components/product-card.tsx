@@ -6,9 +6,8 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     // Fades in with CSS, so there is no JavaScript to run for the animation.
     <Card className="animate-in fade-in h-full overflow-hidden p-0 duration-300">
-      {/* Products have no photos yet, so a generated picture stands in, one per product. */}
       <img
-        src={`https://avatar.vercel.sh/${product.id}`}
+        src={product.imageUrl}
         alt=""
         loading="lazy"
         className="block aspect-[1.27] w-full object-cover object-center"

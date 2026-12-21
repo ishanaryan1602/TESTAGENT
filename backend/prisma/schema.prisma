@@ -28,6 +28,7 @@ model Product {
   name        String
   description String
   priceCents  Int
+  imageUrl    String?
   createdAt   DateTime    @default(now())
   orderItems  OrderItem[]
 }

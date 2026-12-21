@@ -13,6 +13,7 @@ const shirt: Product = {
   name: 'Shirt',
   description: 'Cotton shirt',
   priceCents: 129900,
+  imageUrl: null,
 };
 
 class FakeProductRepository implements ProductRepository {

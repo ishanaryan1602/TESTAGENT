@@ -5,12 +5,16 @@ import { formatPrice } from '@/lib/format';
 import { createPageContext } from '@/lib/request-context';
 import type { ApiProduct, Product } from './types';
 
+// Shown for a product that has no picture yet.
+const placeholderImage = (id: string) => `https://avatar.vercel.sh/${id}`;
+
 export function toProduct(product: ApiProduct): Product {
   return {
     id: product.id,
     name: product.name,
     description: product.description,
     priceCents: product.priceCents,
+    imageUrl: product.imageUrl ?? placeholderImage(product.id),
     priceLabel: formatPrice(product.priceCents),
   };
 }

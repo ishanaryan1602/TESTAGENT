@@ -4,6 +4,7 @@ export interface ApiProduct {
   name: string;
   description: string;
   priceCents: number;
+  imageUrl: string | null;
 }
 
 /** A product as the UI uses it. */
@@ -12,5 +13,6 @@ export interface Product {
   name: string;
   description: string;
   priceCents: number;
+  imageUrl: string;
   priceLabel: string;
 }
