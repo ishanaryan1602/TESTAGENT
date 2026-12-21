@@ -85,7 +85,7 @@ export function BagView({ products }: { products: Product[] }) {
   return (
     <div className="space-y-6">
       <p className="border px-6 py-4 text-sm uppercase">Free delivery above ₹999</p>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,3.5fr)_minmax(0,1fr)]">
         <div>
           {items.length === 0 ? (
             <div className="space-y-3">
