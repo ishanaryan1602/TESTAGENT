@@ -6,7 +6,8 @@ const envSchema = z.object({
   PORT: z.coerce.number().int().positive().default(4000),
   LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug']).default('info'),
   LOG_DIR: z.string().min(1).default('logs'),
-  CORS_ORIGIN: z.string().min(1).default('http://localhost:3000'),
+  // No default: a deployed API must name the site that may call it, never fall back to localhost.
+  CORS_ORIGIN: z.string().min(1),
   RATE_LIMIT_WINDOW_MS: z.coerce
     .number()
     .int()
