@@ -7,20 +7,24 @@ import { categoriesOf, categoryHref } from '@/features/products/categories';
 import type { Product } from '@/features/products/types';
 import { MobileMenu } from './mobile-menu';
 
+// "dark" gives this header and everything inside it the dark colours, whatever the page theme is.
 export function Navbar({ products }: { products: Product[] }) {
   const categories = categoriesOf(products);
 
   return (
-    <header className="bg-background sticky top-0 z-40 border-b">
-      <nav aria-label="Main" className="flex h-16 w-full items-center gap-6 px-4 md:h-20">
+    <header className="dark bg-background text-foreground sticky top-0 z-40">
+      <nav aria-label="Main" className="flex h-14 w-full items-center gap-8 px-4 md:h-16">
         <MobileMenu categories={categories} />
-        <Link href="/" className="text-sale text-2xl font-extrabold tracking-tight">
+        <Link href="/" className="text-sale text-2xl font-extrabold tracking-tight italic">
           TESTAGENT
         </Link>
-        <ul className="hidden gap-6 text-sm font-medium md:flex">
+        <ul className="hidden gap-6 text-base uppercase md:flex">
           {categories.map((category) => (
             <li key={category}>
-              <Link href={categoryHref(category)} className="hover:underline">
+              <Link
+                href={categoryHref(category)}
+                className="text-foreground/60 hover:text-foreground transition-colors"
+              >
                 {category}
               </Link>
             </li>

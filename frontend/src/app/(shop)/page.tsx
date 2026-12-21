@@ -19,12 +19,25 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
 
   return (
     <div className="space-y-12">
-      <Hero
-        banners={[
-          { title: 'New arrivals', href: '#new', image: products.at(-1)?.images[1] },
-          { title: 'Welcome offer: 20% off', href: '/register', image: products[0]?.images[1] },
-        ]}
-      />
+      {/* The pictures run to the edges of the page, so they cancel the padding of the main area. */}
+      <div className="-mx-4 -mt-4">
+        <Hero
+          banners={[
+            {
+              title: 'New arrivals',
+              caption: 'Shop the latest styles',
+              href: '#new',
+              image: products.at(-1)?.images[1],
+            },
+            {
+              title: '20% off',
+              caption: 'Become a member and save on your first order',
+              href: '/register',
+              image: products[0]?.images[1],
+            },
+          ]}
+        />
+      </div>
       <section id="new" aria-labelledby="new-heading" className="scroll-mt-24 space-y-4">
         <h2 id="new-heading" className="text-xl font-bold">
           New arrivals

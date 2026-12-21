@@ -9,7 +9,7 @@ const COLUMNS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-muted mt-16 text-sm">
+    <footer className="dark bg-background text-foreground mt-16 text-sm">
       <div className="grid gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         {COLUMNS.map((column) => (
           <nav key={column.title} aria-label={column.title} className="space-y-3">
@@ -35,7 +35,7 @@ export function SiteFooter() {
           </Link>
         </div>
       </div>
-      <div className="text-muted-foreground flex flex-wrap justify-between gap-2 border-t px-4 py-4 text-xs">
+      <div className="text-foreground/60 flex flex-wrap justify-between gap-2 border-t border-white/15 px-4 py-4 text-xs">
         <span>India (₹)</span>
         <span>© {new Date().getFullYear()} TESTAGENT. A demo store.</span>
       </div>
