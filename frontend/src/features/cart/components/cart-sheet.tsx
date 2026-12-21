@@ -4,7 +4,6 @@ import { AnimatePresence, m } from 'framer-motion';
 import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
@@ -15,6 +14,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
+import { SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem, useSidebar } from '@/components/ui/sidebar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatPrice } from '@/lib/format';
 import { cartCount, cartSubtotal, useCartStore } from '../store';
@@ -64,16 +64,18 @@ export function CartSheet() {
   const [open, setOpen] = useState(false);
   const items = useCartStore((state) => state.items);
   const hydrated = useCartStore((state) => state.hydrated);
+  const { setOpenMobile } = useSidebar();
   const count = cartCount(items);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger render={<Button variant="ghost" size="icon" className="relative" aria-label="Open cart" />}>
-        <ShoppingCart />
-        {hydrated && count > 0 && (
-          <Badge className="absolute -top-1 -right-1 h-4 min-w-4 px-1 text-[0.65rem]">{count}</Badge>
-        )}
-      </SheetTrigger>
+      <SidebarMenuItem>
+        <SheetTrigger render={<SidebarMenuButton onClick={() => setOpenMobile(false)} />}>
+          <ShoppingCart />
+          <span>Cart</span>
+        </SheetTrigger>
+        {hydrated && count > 0 && <SidebarMenuBadge>{count}</SidebarMenuBadge>}
+      </SidebarMenuItem>
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
         <SheetHeader>
           <SheetTitle>Your cart</SheetTitle>
