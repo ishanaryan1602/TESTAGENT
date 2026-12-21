@@ -1,40 +1,30 @@
-import { Badge } from '@/components/ui/badge';
-import {
-  Card,
-  CardAction,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardTitle } from '@/components/ui/card';
 import { AddToCartButton } from '@/features/cart/components/add-to-cart-button';
 import type { Product } from '../types';
 
 export function ProductCard({ product }: { product: Product }) {
   return (
     // Fades in with CSS, so there is no JavaScript to run for the animation.
-    <Card className="animate-in fade-in relative h-full pt-0 duration-300">
-      <div className="absolute inset-0 z-30 aspect-video bg-black/35" />
+    <Card className="animate-in fade-in h-full overflow-hidden p-0 duration-300">
       {/* Products have no photos yet, so a generated picture stands in, one per product. */}
       <img
         src={`https://avatar.vercel.sh/${product.id}`}
         alt=""
         loading="lazy"
-        className="relative z-20 aspect-video w-full object-cover brightness-60 grayscale dark:brightness-40"
+        className="block aspect-[1.27] w-full object-cover object-center"
       />
-      <CardHeader>
-        <CardAction>
-          <Badge variant="secondary">{product.priceLabel}</Badge>
-        </CardAction>
-        <CardTitle>{product.name}</CardTitle>
-        <CardDescription className="line-clamp-2">{product.description}</CardDescription>
-      </CardHeader>
-      <CardFooter className="mt-auto">
-        <AddToCartButton
-          className="w-full"
-          product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
-        />
-      </CardFooter>
+      <CardContent className="flex h-full flex-col gap-4 pb-6">
+        <CardTitle className="text-xl font-semibold">{product.name}</CardTitle>
+        <CardDescription className="text-muted-foreground line-clamp-2 font-medium">
+          {product.description}
+        </CardDescription>
+        <div className="mt-auto flex items-center justify-between gap-2">
+          <span className="text-lg font-semibold">{product.priceLabel}</span>
+          <AddToCartButton
+            product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
+          />
+        </div>
+      </CardContent>
     </Card>
   );
 }
