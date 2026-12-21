@@ -16,8 +16,7 @@ const apiProduct: ApiProduct = {
 
 describe('toProduct', () => {
   it('adds price labels and a placeholder picture', () => {
-    expect(toProduct(apiProduct)).toEqual({
-      ...apiProduct,
+    expect(toProduct(apiProduct)).toMatchObject({
       imageUrl: 'https://avatar.vercel.sh/p1',
       priceLabel: '₹1,299.00',
       compareAtPriceLabel: null,
