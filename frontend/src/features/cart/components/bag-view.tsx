@@ -75,7 +75,7 @@ export function BagView({ products }: { products: Product[] }) {
   if (!hydrated) return <Skeleton className="h-48 w-full" />;
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-6xl space-y-6">
       <p className="border px-6 py-4 text-sm uppercase">Free delivery above ₹999</p>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,2.67fr)_minmax(0,1fr)]">
         <div>
