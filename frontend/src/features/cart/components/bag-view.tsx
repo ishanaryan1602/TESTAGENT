@@ -18,12 +18,12 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
 
   return (
     <li className="flex gap-4 py-3">
-      <div className="relative w-32 shrink-0">
+      <div className="relative w-[171px] shrink-0">
         <Link href={`/products/${item.productId}`} aria-label={item.name}>
           {image ? (
-            <img src={image} alt="" className="bg-muted aspect-[4/3] w-full object-cover" />
+            <img src={image} alt="" className="bg-muted h-72 w-full object-cover" />
           ) : (
-            <div className="bg-muted aspect-[4/3] w-full" />
+            <div className="bg-muted h-72 w-full" />
           )}
         </Link>
         <WishlistButton
