@@ -3,21 +3,33 @@
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
 import { useCartStore } from '@/features/cart/store';
+import { cn } from '@/lib/utils';
 import type { Product } from '../types';
 
-export function ProductPurchase({ product }: { product: Product }) {
+/** `outline` is the quieter button under a card, such as on the favourites page. */
+export function ProductPurchase({
+  product,
+  outline = false,
+}: {
+  product: Product;
+  outline?: boolean;
+}) {
   const add = useCartStore((state) => state.add);
 
   return (
     <Button
       size="lg"
-      className="h-14 bg-foreground text-background hover:bg-foreground/90 w-full uppercase"
+      variant={outline ? 'outline' : 'default'}
+      className={cn(
+        'w-full uppercase',
+        outline ? 'h-12' : 'bg-foreground text-background hover:bg-foreground/90 h-14',
+      )}
       onClick={() => {
         add({ id: product.id, name: product.name, priceCents: product.priceCents });
         toast.success(`${product.name} added to your shopping bag`);
       }}
     >
-      Add to bag
+      {outline ? 'Add' : 'Add to bag'}
     </Button>
   );
 }
