@@ -18,7 +18,7 @@ export function NewIn({ products }: { products: Product[] }) {
       <h2 id="new-in-heading" className="px-4 text-sm font-medium uppercase">
         New in
       </h2>
-      <ul className="grid grid-cols-3 gap-1 md:grid-cols-6">
+      <ul className="grid grid-cols-3 md:grid-cols-6">
         {tiles.map(({ product, src }) => (
           <li key={src}>
             <Link href={`/products/${product.id}`} aria-label={product.name}>
