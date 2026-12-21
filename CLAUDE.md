@@ -28,6 +28,7 @@ Browser -> Next.js (pages + BFF route handlers) -> Express API -> Postgres
 - TypeScript strict. No `any`. Use ESLint and Prettier. Tests use Vitest.
 - Do not invent new components or code styles. Follow these rules and the patterns already in the repo.
 - Git: small commits with clear messages (what changed and why). The agent reads this history.
+- Do not run lint, typecheck or build unless the user asks for it. Running the tests written for new code is fine.
  
 ## Frontend (`frontend`)
  
