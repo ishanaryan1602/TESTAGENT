@@ -10,7 +10,10 @@ export default async function CartPage() {
     <div className="space-y-10 py-6">
       <h1 className="text-5xl font-extrabold uppercase md:text-7xl">Shopping bag</h1>
       <BagView products={products} />
-      <SuggestedProducts products={products} title="You may also like" wrap />
+      {/* Empty space first, so the row starts well below the bag. */}
+      <div className="pt-[300px]">
+        <SuggestedProducts products={products} title="You may also like" wide />
+      </div>
       <nav aria-label="Breadcrumb" className="text-foreground/60 text-sm uppercase">
         <Link href="/" className="hover:text-foreground">
           Home
