@@ -31,6 +31,27 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
           name={item.name}
           className="absolute top-0 right-0 text-white"
         />
+        <div className="bg-background absolute bottom-3 left-1/2 flex h-10 w-1/2 -translate-x-1/2 items-center justify-between px-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={item.quantity === 1 ? `Remove ${item.name}` : `Remove one ${item.name}`}
+            onClick={() => setQuantity(item.productId, item.quantity - 1)}
+          >
+            {item.quantity === 1 ? <Trash2 /> : <Minus />}
+          </Button>
+          <span className="text-sm tabular-nums" aria-label="Quantity">
+            {item.quantity}
+          </span>
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label={`Add one ${item.name}`}
+            onClick={() => setQuantity(item.productId, item.quantity + 1)}
+          >
+            <Plus />
+          </Button>
+        </div>
       </div>
       <div className="space-y-0.5 text-xs">
         <p>TESTAGENT</p>
@@ -41,27 +62,6 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
           {item.name}
         </Link>
         <p className="text-sm font-semibold">{formatPrice(item.priceCents * item.quantity)}</p>
-      </div>
-      <div className="flex h-14 items-center justify-between border px-2">
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={item.quantity === 1 ? `Remove ${item.name}` : `Remove one ${item.name}`}
-          onClick={() => setQuantity(item.productId, item.quantity - 1)}
-        >
-          {item.quantity === 1 ? <Trash2 /> : <Minus />}
-        </Button>
-        <span className="text-sm tabular-nums" aria-label="Quantity">
-          {item.quantity}
-        </span>
-        <Button
-          variant="ghost"
-          size="icon"
-          aria-label={`Add one ${item.name}`}
-          onClick={() => setQuantity(item.productId, item.quantity + 1)}
-        >
-          <Plus />
-        </Button>
       </div>
     </li>
   );
