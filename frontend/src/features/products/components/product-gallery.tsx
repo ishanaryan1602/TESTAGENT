@@ -1,7 +1,7 @@
-/** Every picture at once, two to a row, so the page scrolls through them. */
+/** Every picture, one under the other, down the left half of the page. */
 export function ProductGallery({ name, images }: { name: string; images: string[] }) {
   return (
-    <ul className="grid grid-cols-2 gap-1">
+    <ul className="grid gap-1">
       {images.map((src, index) => (
         <li key={src}>
           <img

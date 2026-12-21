@@ -14,7 +14,10 @@ export default async function ProductPage({ params }: PageProps<'/products/[id]'
 
   return (
     <div className="space-y-12">
-      <ProductDetail product={product} />
+      {/* The pictures touch the left edge, so this cancels the padding of the main area. */}
+      <div className="-mx-4 -mt-4">
+        <ProductDetail product={product} />
+      </div>
       <SuggestedProducts products={suggested} />
     </div>
   );

@@ -12,8 +12,7 @@ export function ProductColors({ colors }: { colors: ProductColor[] }) {
   return (
     <div className="space-y-3">
       <p className="text-sm">
-        <span className="font-medium">Colour:</span>{' '}
-        <span className="text-muted-foreground">{color}</span>
+        <span className="uppercase">Colour:</span> <span>{color}</span>
       </p>
       <div role="radiogroup" aria-label="Color" className="flex gap-3">
         {colors.map((option) => (
@@ -25,7 +24,7 @@ export function ProductColors({ colors }: { colors: ProductColor[] }) {
             aria-label={option.name}
             onClick={() => setColor(option.name)}
             className={cn(
-              'focus-visible:ring-ring size-8 border border-transparent p-0.5 transition-colors outline-none focus-visible:ring-2',
+              'focus-visible:ring-ring size-14 border border-white/30 p-1 transition-colors outline-none focus-visible:ring-2',
               color === option.name && 'border-foreground',
             )}
           >

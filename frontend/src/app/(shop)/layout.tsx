@@ -9,11 +9,12 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
   const products = await fetchProducts();
 
   return (
-    <>
+    // "dark" gives the whole shop the dark colours.
+    <div className="dark bg-background text-foreground min-h-screen">
       <AnnouncementBar />
       <Navbar products={products} />
       <main className="w-full p-4">{children}</main>
       <SiteFooter />
-    </>
+    </div>
   );
 }
