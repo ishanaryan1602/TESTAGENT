@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { fetchProduct, fetchProducts } from '@/features/products/api';
+import { categoryHref } from '@/features/products/categories';
 import { ProductDetail } from '@/features/products/components/product-detail';
 import { SuggestedProducts } from '@/features/products/components/suggested-products';
 
@@ -19,6 +21,17 @@ export default async function ProductPage({ params }: PageProps<'/products/[id]'
         <ProductDetail product={product} />
       </div>
       <SuggestedProducts products={suggested} />
+      <nav aria-label="Breadcrumb" className="text-foreground/60 pt-8 text-sm uppercase">
+        <Link href="/" className="hover:text-foreground">
+          Home
+        </Link>
+        {' / '}
+        <Link href={categoryHref(product.category)} className="hover:text-foreground">
+          {product.category}
+        </Link>
+        {' / '}
+        <span className="text-foreground">{product.name}</span>
+      </nav>
     </div>
   );
 }

@@ -12,26 +12,29 @@ export function ProductDetail({ product }: { product: Product }) {
     <div className="grid lg:grid-cols-2">
       <ProductGallery name={product.name} images={product.images} />
 
-      <div className="px-4 py-8 md:px-12 lg:sticky lg:top-16 lg:self-start">
-        <div className="max-w-md space-y-8">
+      <div className="px-4 py-8 md:px-12 lg:sticky lg:top-16 lg:self-start lg:pt-32">
+        <div className="mx-auto max-w-[460px] space-y-10">
           <div className="space-y-1">
-            <h1 className="text-sm font-medium uppercase">{product.name}</h1>
-            <p className="flex flex-wrap items-baseline gap-2 text-sm">
-              <span
-                className={product.discountPercent !== null ? 'text-sale font-semibold' : undefined}
-              >
+            {product.discountPercent !== null && (
+              <span className="bg-foreground text-background mb-3 inline-block px-2 py-0.5">
+                -{product.discountPercent}%
+              </span>
+            )}
+            <h1 className="text-lg uppercase">{product.name}</h1>
+            <p className="flex flex-wrap items-baseline gap-2">
+              <span className={product.discountPercent !== null ? 'text-sale' : undefined}>
                 {product.priceLabel}
               </span>
-              {product.compareAtPriceLabel && (
-                <s className="text-foreground/60">{product.compareAtPriceLabel}</s>
-              )}
+              {product.compareAtPriceLabel && <s>{product.compareAtPriceLabel}</s>}
             </p>
-            <p className="text-foreground/60 text-xs">MRP inclusive of all taxes</p>
+            <p>MRP inclusive of all taxes</p>
           </div>
 
           <ProductColors colors={product.colors} />
-          <ProductSizes sizes={sizesFor(product.category)} />
-          <ProductPurchase product={product} />
+          <div className="space-y-5">
+            <ProductSizes sizes={sizesFor(product.category)} />
+            <ProductPurchase product={product} />
+          </div>
           <ProductSections
             description={product.description}
             highlights={product.highlights}

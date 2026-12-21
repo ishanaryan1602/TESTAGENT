@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { AddToCartButton } from '@/features/cart/components/add-to-cart-button';
 import type { Product } from '../types';
 
+const SHOWN_COLOURS = 3;
+
 export function ProductCard({ product }: { product: Product }) {
   const href = `/products/${product.id}`;
-  const colourCount = product.colors.length;
+  const hiddenColours = product.colors.length - SHOWN_COLOURS;
 
   return (
     // Fades in with CSS, so there is no JavaScript to run for the animation.
@@ -23,19 +25,31 @@ export function ProductCard({ product }: { product: Product }) {
           product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
         />
       </div>
-      <div className="mt-2 space-y-0.5 text-sm">
-        <Link href={href} className="block hover:underline">
+      <div className="space-y-1 px-3 pt-3 text-sm">
+        <Link href={href} className="block uppercase hover:underline">
           {product.name}
         </Link>
-        <p className="flex gap-2">
-          <span className={product.compareAtPriceLabel ? 'text-sale font-semibold' : undefined}>
+        <p className="flex gap-2 font-semibold">
+          <span className={product.compareAtPriceLabel ? 'text-sale' : undefined}>
             {product.priceLabel}
           </span>
           {product.compareAtPriceLabel && (
-            <s className="text-muted-foreground">{product.compareAtPriceLabel}</s>
+            <s className="text-foreground/60 font-normal">{product.compareAtPriceLabel}</s>
           )}
         </p>
-        {colourCount > 1 && <p className="text-muted-foreground text-xs">{colourCount} colours</p>}
+        {product.colors.length > 0 && (
+          <ul className="flex items-center gap-1" aria-label="Colours">
+            {product.colors.slice(0, SHOWN_COLOURS).map((color) => (
+              <li
+                key={color.name}
+                title={color.name}
+                className="size-3 border border-white/40"
+                style={{ backgroundColor: color.hex }}
+              />
+            ))}
+            {hiddenColours > 0 && <li className="text-xs">+{hiddenColours}</li>}
+          </ul>
+        )}
       </div>
     </article>
   );

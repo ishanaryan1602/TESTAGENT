@@ -5,12 +5,12 @@ import type { ProductSection } from '../types';
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     // A native details element opens and closes without any JavaScript.
-    <details className="group border-b border-white/15 py-5">
-      <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-medium uppercase [&::-webkit-details-marker]:hidden">
+    <details className="group py-3">
+      <summary className="flex cursor-pointer list-none items-center justify-between uppercase [&::-webkit-details-marker]:hidden">
         {title}
         <Plus className="size-5 transition-transform group-open:rotate-45" aria-hidden />
       </summary>
-      <div className="space-y-4 pt-4 text-sm leading-6">{children}</div>
+      <div className="space-y-4 pt-4 leading-6">{children}</div>
     </details>
   );
 }
@@ -23,7 +23,7 @@ interface ProductSectionsProps {
 
 export function ProductSections({ description, highlights, sections }: ProductSectionsProps) {
   return (
-    <div className="border-t border-white/15">
+    <div>
       <Section title="Description & fit">
         <p>{description}</p>
         {highlights.length > 0 && (

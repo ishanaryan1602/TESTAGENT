@@ -8,9 +8,13 @@ export function ProductSizes({ sizes }: { sizes: readonly string[] }) {
   if (sizes.length === 0) return null;
 
   return (
-    <div className="space-y-2">
-      {/* The cells share their borders, so the grid draws the left and top and each cell the right and bottom. */}
-      <div role="radiogroup" aria-label="Size" className="grid grid-cols-5 border-t border-l">
+    <div className="space-y-4">
+      {/* The cells share their borders: the grid draws the left and top, each cell the right and bottom. */}
+      <div
+        role="radiogroup"
+        aria-label="Size"
+        className="grid grid-cols-5 border-t border-l border-white/30"
+      >
         {sizes.map((option) => (
           <button
             key={option}
@@ -19,7 +23,7 @@ export function ProductSizes({ sizes }: { sizes: readonly string[] }) {
             aria-checked={size === option}
             onClick={() => setSize(option)}
             className={cn(
-              'focus-visible:ring-ring h-14 border-r border-b text-sm outline-none focus-visible:ring-2',
+              'focus-visible:ring-ring h-14 border-r border-b border-white/30 outline-none focus-visible:ring-2',
               size === option ? 'bg-foreground text-background' : 'hover:bg-foreground/10',
             )}
           >
@@ -27,7 +31,7 @@ export function ProductSizes({ sizes }: { sizes: readonly string[] }) {
           </button>
         ))}
       </div>
-      <p className="text-right text-sm uppercase underline underline-offset-4">Size guide</p>
+      <p className="text-right uppercase underline underline-offset-4">Size guide</p>
     </div>
   );
 }

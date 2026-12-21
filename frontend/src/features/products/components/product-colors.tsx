@@ -11,10 +11,15 @@ export function ProductColors({ colors }: { colors: ProductColor[] }) {
 
   return (
     <div className="space-y-3">
-      <p className="text-sm">
-        <span className="uppercase">Colour:</span> <span>{color}</span>
+      <p>
+        <span className="uppercase">Colour:</span> {color}
       </p>
-      <div role="radiogroup" aria-label="Color" className="flex gap-3">
+      {/* The cells share their borders: the grid draws the left and top, each cell the right and bottom. */}
+      <div
+        role="radiogroup"
+        aria-label="Colour"
+        className="grid grid-cols-5 border-t border-l border-white/30"
+      >
         {colors.map((option) => (
           <button
             key={option.name}
@@ -24,14 +29,11 @@ export function ProductColors({ colors }: { colors: ProductColor[] }) {
             aria-label={option.name}
             onClick={() => setColor(option.name)}
             className={cn(
-              'focus-visible:ring-ring size-14 border border-white/30 p-1 transition-colors outline-none focus-visible:ring-2',
-              color === option.name && 'border-foreground',
+              'focus-visible:ring-ring aspect-[2/3] border-r border-b border-white/30 p-2 outline-none focus-visible:ring-2',
+              color === option.name && 'ring-foreground ring-2 ring-inset',
             )}
           >
-            <span
-              className="block size-full ring-1 ring-black/10"
-              style={{ backgroundColor: option.hex }}
-            />
+            <span className="block size-full" style={{ backgroundColor: option.hex }} />
           </button>
         ))}
       </div>
