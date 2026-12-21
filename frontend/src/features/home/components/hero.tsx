@@ -8,7 +8,7 @@ interface Banner {
   image: string | undefined;
 }
 
-/** Full-width pictures, each with a black bar under it, like the rest of the dark header. */
+/** Full-width pictures, each with a bar under it. */
 export function Hero({ banners }: { banners: Banner[] }) {
   return (
     <section aria-label="Highlights">
@@ -22,7 +22,7 @@ export function Hero({ banners }: { banners: Banner[] }) {
               {banner.title}
             </span>
           </div>
-          <div className="dark bg-background text-foreground flex items-center justify-between gap-4 px-4 py-5 md:px-6">
+          <div className="bg-background text-foreground flex items-center justify-between gap-4 px-4 py-5 md:px-6">
             <span className="space-y-1">
               <span className="block text-sm font-medium uppercase">{banner.caption}</span>
               <span className="text-foreground/60 block text-xs">

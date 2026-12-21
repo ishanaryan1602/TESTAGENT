@@ -24,10 +24,9 @@ export function SearchPanel({ popular }: { popular: string[] }) {
       <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Search" />}>
         <Search />
       </SheetTrigger>
-      {/* The panel opens outside the page, so it asks for the dark colours itself. */}
       <SheetContent
         side="right"
-        className="dark bg-background text-foreground w-full gap-8 p-6 sm:max-w-xl"
+        className="bg-background text-foreground w-full gap-8 p-6 sm:max-w-xl"
       >
         <SheetTitle className="sr-only">Search</SheetTitle>
         <form

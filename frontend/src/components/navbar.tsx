@@ -9,12 +9,11 @@ import { WishlistLink } from '@/features/wishlist/components/wishlist-link';
 import { MobileMenu } from './mobile-menu';
 import { SearchPanel } from './search-panel';
 
-// "dark" gives this header and everything inside it the dark colours, whatever the page theme is.
 export function Navbar({ products }: { products: Product[] }) {
   const categories = categoriesOf(products);
 
   return (
-    <header className="dark bg-background text-foreground sticky top-0 z-40">
+    <header className="bg-background text-foreground sticky top-0 z-40">
       <nav aria-label="Main" className="flex h-14 w-full items-center gap-8 px-4 md:h-16">
         <MobileMenu categories={categories} />
         <Link href="/" className="text-sale text-2xl font-extrabold tracking-tight italic">

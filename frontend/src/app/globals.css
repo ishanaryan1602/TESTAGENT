@@ -57,8 +57,6 @@
   --popover-foreground: oklch(0.145 0 0);
   /* The sale red used for sale prices and the logo. */
   --sale: oklch(0.55 0.24 27);
-  /* The page behind the shop. It shows in the scrollbar space, which must be as dark as the shop. */
-  --shop-backdrop: oklch(0.145 0 0);
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
   --secondary: oklch(0.97 0 0);
@@ -137,9 +135,4 @@
       scroll-behavior: auto;
     }
   }
-}
-
-html:has([data-shop]) {
-  background-color: var(--shop-backdrop);
-  color-scheme: dark;
 }
