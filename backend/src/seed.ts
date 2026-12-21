@@ -1,44 +1,166 @@
 import { config } from './shared/config';
 import { createPrisma } from './shared/prisma';
 
-// Pictures come from picsum.photos: a stable URL per seed, but not matched to the product.
 // A one-off script, so it talks to Prisma directly instead of going through the module repositories.
+
+// Pictures come from picsum.photos: a stable URL per seed, but not matched to the product.
+const BRAND = 'Linden & Co.';
+
+const pictures = (n: number): string[] =>
+  [1, 2, 3, 4].map((view) => `https://picsum.photos/seed/testagent-${n}-${view}/800/800`);
+
+interface Details {
+  design: string;
+  dimensions: string;
+  weight: string;
+  details: string;
+  care: string;
+}
+
+const sections = ({ design, dimensions, weight, details, care }: Details) => [
+  {
+    title: 'Design & Dimensions',
+    description: design,
+    rows: [
+      { label: 'Brand', value: BRAND },
+      { label: 'General Dimensions', value: dimensions },
+      { label: 'Year', value: '2025' },
+      { label: 'Weight', value: weight },
+    ],
+  },
+  { title: 'Product Details', description: details, rows: [] },
+  { title: 'Materials & Care', description: care, rows: [] },
+];
+
 const products = [
   {
     name: 'Classic Tee',
     description: 'Soft cotton t-shirt in a relaxed fit.',
     priceCents: 129900,
-    imageUrl: 'https://picsum.photos/seed/testagent-1/800/630',
+    compareAtPriceCents: 159900,
+    imageUrl: pictures(1)[0],
+    images: pictures(1),
+    colors: [
+      { name: 'Chalk', hex: '#e9e6df' },
+      { name: 'Ink', hex: '#22252b' },
+      { name: 'Navy', hex: '#1e3a5f' },
+    ],
+    sections: sections({
+      design:
+        'A relaxed crew-neck tee with dropped shoulders and a slightly longer body, cut to sit loose without looking oversized.',
+      dimensions: 'Chest 56 cm, length 72 cm',
+      weight: '190 g',
+      details:
+        'Pre-washed to keep its shape, with a double-stitched hem and a taped neck seam that stays flat after many washes.',
+      care: '100% combed cotton. Machine wash cold with similar colours, tumble dry low and do not bleach.',
+    }),
   },
   {
     name: 'Canvas Backpack',
     description: 'Everyday backpack with a padded laptop sleeve.',
     priceCents: 249900,
-    imageUrl: 'https://picsum.photos/seed/testagent-2/800/630',
+    compareAtPriceCents: null,
+    imageUrl: pictures(2)[0],
+    images: pictures(2),
+    colors: [
+      { name: 'Sand', hex: '#c8b58f' },
+      { name: 'Olive', hex: '#5b6340' },
+    ],
+    sections: sections({
+      design:
+        'A top-loading daypack with one large compartment, a front pocket and padded straps that spread the weight across the shoulders.',
+      dimensions: 'H 46 cm, W 30 cm, D 14 cm',
+      weight: '780 g',
+      details:
+        'The padded sleeve fits a 15 inch laptop. Two side pockets hold a bottle, and the zips are metal.',
+      care: 'Waxed cotton canvas with a cotton lining. Spot clean with a damp cloth and air dry.',
+    }),
   },
   {
     name: 'Running Shoes',
     description: 'Lightweight shoes with a cushioned sole.',
     priceCents: 399900,
-    imageUrl: 'https://picsum.photos/seed/testagent-3/800/630',
+    compareAtPriceCents: 449900,
+    imageUrl: pictures(3)[0],
+    images: pictures(3),
+    colors: [
+      { name: 'Cloud', hex: '#d9dde3' },
+      { name: 'Volt', hex: '#c6e04a' },
+      { name: 'Black', hex: '#1b1b1b' },
+    ],
+    sections: sections({
+      design:
+        'A neutral road shoe with a rocker-shaped sole that keeps the stride smooth over longer runs.',
+      dimensions: 'Heel drop 8 mm, stack 32 mm',
+      weight: '260 g (UK 8)',
+      details:
+        'A breathable knit upper, a cushioned midsole and a rubber outsole with a grip pattern for wet roads.',
+      care: 'Knit mesh upper and foam midsole. Brush off dry dirt, wash by hand with mild soap and dry away from heat.',
+    }),
   },
   {
     name: 'Steel Water Bottle',
     description: 'Insulated bottle that keeps drinks cold for 24 hours.',
     priceCents: 79900,
-    imageUrl: 'https://picsum.photos/seed/testagent-4/800/630',
+    compareAtPriceCents: null,
+    imageUrl: pictures(4)[0],
+    images: pictures(4),
+    colors: [
+      { name: 'Steel', hex: '#b8bec6' },
+      { name: 'Forest', hex: '#2f4a3a' },
+    ],
+    sections: sections({
+      design:
+        'A slim double-wall bottle with a wide mouth for ice and a loop cap that clips to a bag.',
+      dimensions: 'H 26 cm, diameter 7 cm, 750 ml',
+      weight: '380 g',
+      details:
+        'Keeps drinks cold for 24 hours and hot for 12. The cap seals with a silicone ring and does not leak.',
+      care: '18/8 stainless steel with a powder-coated finish. Hand wash, and keep it out of the dishwasher.',
+    }),
   },
   {
     name: 'Wireless Earbuds',
     description: 'Bluetooth earbuds with a charging case.',
     priceCents: 299900,
-    imageUrl: 'https://picsum.photos/seed/testagent-5/800/630',
+    compareAtPriceCents: 349900,
+    imageUrl: pictures(5)[0],
+    images: pictures(5),
+    colors: [
+      { name: 'Graphite', hex: '#33363b' },
+      { name: 'Pearl', hex: '#ecebe6' },
+    ],
+    sections: sections({
+      design:
+        'Small in-ear buds that sit flush, with a case that fits in a coin pocket and charges over USB-C.',
+      dimensions: 'Case 52 x 48 x 24 mm',
+      weight: '48 g with case',
+      details:
+        'Bluetooth 5.3, active noise reduction, and 8 hours of playback with 24 more from the case.',
+      care: 'Splash resistant, not waterproof. Wipe the buds with a dry cloth and keep the charging contacts clean.',
+    }),
   },
   {
     name: 'Desk Lamp',
     description: 'Dimmable LED lamp with a flexible neck.',
     priceCents: 149900,
-    imageUrl: 'https://picsum.photos/seed/testagent-6/800/630',
+    compareAtPriceCents: null,
+    imageUrl: pictures(6)[0],
+    images: pictures(6),
+    colors: [
+      { name: 'White', hex: '#f2f2ef' },
+      { name: 'Brass', hex: '#b08d57' },
+      { name: 'Black', hex: '#202020' },
+    ],
+    sections: sections({
+      design:
+        'A low-profile lamp on a weighted base, with a neck that bends to throw light across a desk or onto a page.',
+      dimensions: 'H 42 cm, base diameter 14 cm',
+      weight: '920 g',
+      details:
+        'Five brightness levels and three colour temperatures from warm to daylight, set with a touch strip on the base.',
+      care: 'Aluminium body with a silicone-coated neck. Unplug and wipe with a dry cloth, never with water.',
+    }),
   },
 ];
 

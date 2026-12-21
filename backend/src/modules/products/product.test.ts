@@ -6,15 +6,15 @@ import type { Log } from '../../shared/logger';
 import { ProductController } from './product.controller';
 import { createProductRouter } from './product.router';
 import { ProductService } from './product.service';
-import type { Product, ProductRepository } from './product.types';
+import { productFixture } from './product.fixtures';
+import type { ProductRepository } from './product.types';
 
-const shirt: Product = {
+const shirt = productFixture({
   id: '3f1c2a4e-8b6d-4c1e-9a2b-8f6d0e3a1c77',
   name: 'Shirt',
   description: 'Cotton shirt',
   priceCents: 129900,
-  imageUrl: null,
-};
+});
 
 class FakeProductRepository implements ProductRepository {
   findAll = () => Promise.resolve([shirt]);
@@ -49,7 +49,9 @@ describe('products', () => {
   });
 
   it('answers 404 NOT_FOUND for an unknown id', async () => {
-    const res = await request(buildApp()).get('/api/v1/products/0b0c0d0e-1111-4222-8333-444455556666');
+    const res = await request(buildApp()).get(
+      '/api/v1/products/0b0c0d0e-1111-4222-8333-444455556666',
+    );
 
     expect(res.status).toBe(404);
     expect(res.body.error.code).toBe('NOT_FOUND');

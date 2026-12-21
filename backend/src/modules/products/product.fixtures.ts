@@ -1,0 +1,16 @@
+import type { Product } from './product.types';
+
+/** A product for tests. Only the fields a test cares about need to be passed. */
+export function productFixture(
+  fields: Pick<Product, 'id' | 'name' | 'priceCents'> & Partial<Product>,
+): Product {
+  return {
+    description: '',
+    imageUrl: null,
+    compareAtPriceCents: null,
+    images: [],
+    colors: [],
+    sections: [],
+    ...fields,
+  };
+}
