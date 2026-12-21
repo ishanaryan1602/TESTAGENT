@@ -1,7 +1,11 @@
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
 import { MotionProvider } from '@/components/motion-provider';
+import { Navbar } from '@/components/navbar';
 import { Toaster } from '@/components/ui/sonner';
+import { AuthHydrator } from '@/features/auth/components/auth-hydrator';
+import { getCurrentUser } from '@/features/auth/server';
+import { CartHydrator } from '@/features/cart/components/cart-hydrator';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
@@ -12,12 +16,19 @@ export const metadata: Metadata = {
   description: 'A small shop app built to be investigated.',
 };
 
-export default function RootLayout({ children }: LayoutProps<'/'>) {
+export default async function RootLayout({ children }: LayoutProps<'/'>) {
+  const user = await getCurrentUser();
+
   return (
     // data-scroll-behavior lets Next.js keep smooth scrolling from jumping during page changes.
     <html lang="en" data-scroll-behavior="smooth" className={cn('font-sans', geist.variable)}>
       <body className="min-h-screen antialiased">
-        <MotionProvider>{children}</MotionProvider>
+        <MotionProvider>
+          <AuthHydrator user={user} />
+          <CartHydrator />
+          <Navbar />
+          <main className="mx-auto max-w-5xl p-4">{children}</main>
+        </MotionProvider>
         <Toaster />
       </body>
     </html>
