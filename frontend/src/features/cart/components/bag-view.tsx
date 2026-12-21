@@ -17,8 +17,8 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
   const setQuantity = useCartStore((state) => state.setQuantity);
 
   return (
-    <li className="flex gap-4 border-b py-5">
-      <div className="relative w-36 shrink-0 sm:w-48">
+    <li className="flex gap-4 py-3">
+      <div className="relative w-32 shrink-0">
         <Link href={`/products/${item.productId}`} aria-label={item.name}>
           {image ? (
             <img src={image} alt="" className="bg-muted aspect-[4/3] w-full object-cover" />
@@ -32,23 +32,24 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
           className="absolute top-0 right-0 text-white"
         />
       </div>
-      <div className="min-w-0 space-y-4">
-        <div className="space-y-1">
+      <div className="min-w-0 space-y-4 text-xs">
+        <div className="space-y-0.5">
+          <p>TESTAGENT</p>
           <Link
             href={`/products/${item.productId}`}
-            className="block font-medium uppercase hover:underline"
+            className="block text-sm uppercase hover:underline"
           >
             {item.name}
           </Link>
-          <p className="font-semibold">{formatPrice(item.priceCents)}</p>
+          <p className="text-sm font-semibold">{formatPrice(item.priceCents)}</p>
         </div>
-        <dl className="grid grid-cols-[auto_1fr] gap-x-4 text-sm">
+        <dl className="grid grid-cols-[auto_1fr] gap-x-4">
           <dt>Quantity</dt>
           <dd>{item.quantity}</dd>
           <dt>Total</dt>
           <dd className="font-semibold">{formatPrice(item.priceCents * item.quantity)}</dd>
         </dl>
-        <div className="inline-flex items-center border">
+        <div className="inline-flex h-14 items-center gap-2 border px-2">
           <Button
             variant="ghost"
             size="icon"
@@ -57,7 +58,7 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
           >
             {item.quantity === 1 ? <Trash2 /> : <Minus />}
           </Button>
-          <span className="w-10 text-center text-sm tabular-nums" aria-label="Quantity">
+          <span className="w-8 text-center text-sm tabular-nums" aria-label="Quantity">
             {item.quantity}
           </span>
           <Button
@@ -92,7 +93,7 @@ export function BagView({ products }: { products: Product[] }) {
               {!user && <p>Sign in to save or access already saved items in your shopping bag.</p>}
             </div>
           ) : (
-            <ul className="border-t">
+            <ul>
               {items.map((item) => (
                 <BagLine
                   key={item.productId}
