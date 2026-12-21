@@ -17,6 +17,7 @@ export interface ApiProduct {
   priceCents: number;
   imageUrl: string | null;
   compareAtPriceCents: number | null;
+  highlights: string[];
   images: string[];
   colors: ProductColor[];
   sections: ProductSection[];
@@ -32,6 +33,9 @@ export interface Product {
   priceLabel: string;
   /** The old price, shown struck through, or null when the product is not discounted. */
   compareAtPriceLabel: string | null;
+  /** How much cheaper the price is than the old price, in whole percent. Null without a discount. */
+  discountPercent: number | null;
+  highlights: string[];
   images: string[];
   colors: ProductColor[];
   sections: ProductSection[];

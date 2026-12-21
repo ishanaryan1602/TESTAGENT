@@ -9,6 +9,7 @@ const apiProduct: ApiProduct = {
   priceCents: 129900,
   imageUrl: null,
   compareAtPriceCents: null,
+  highlights: [],
   images: [],
   colors: [],
   sections: [],
@@ -28,6 +29,11 @@ describe('toProduct', () => {
     expect(toProduct({ ...apiProduct, compareAtPriceCents: 159900 }).compareAtPriceLabel).toBe(
       '₹1,599.00',
     );
+  });
+
+  it('works out the discount in whole percent', () => {
+    expect(toProduct({ ...apiProduct, compareAtPriceCents: 159900 }).discountPercent).toBe(19);
+    expect(toProduct(apiProduct).discountPercent).toBeNull();
   });
 
   it('keeps the gallery pictures the API sends', () => {

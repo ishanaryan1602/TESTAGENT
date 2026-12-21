@@ -1,40 +1,60 @@
+import { Separator } from '@/components/ui/separator';
 import type { Product } from '../types';
 import { ProductAssurances } from './product-assurances';
-import { ProductPurchase } from './product-purchase';
+import { ProductBuyBox } from './product-buy-box';
+import { ProductColors } from './product-colors';
+import { ProductGallery } from './product-gallery';
 import { ProductSections } from './product-sections';
 
 export function ProductDetail({ product }: { product: Product }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:gap-12">
-      {/* Two columns of square pictures on the left. On a phone they sit above the details. */}
-      <ul className="grid grid-cols-2 gap-4 lg:content-start">
-        {product.images.map((src, index) => (
-          <li key={src}>
-            <img
-              src={src}
-              alt={`${product.name}, picture ${index + 1}`}
-              loading={index === 0 ? 'eager' : 'lazy'}
-              className="bg-muted aspect-square w-full rounded-xl border object-cover"
-            />
-          </li>
-        ))}
-      </ul>
-      <div className="space-y-6">
-        <div className="space-y-2">
+    <div className="space-y-10">
+      {/* Pictures, details and the buy box in three columns. They stack on a phone. */}
+      <div className="grid gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,4fr)_minmax(0,3fr)] lg:gap-10">
+        <ProductGallery name={product.name} images={product.images} />
+
+        <div className="space-y-5">
           <h1 className="text-3xl font-semibold">{product.name}</h1>
-          <p className="flex items-baseline gap-2 text-xl">
-            <span>{product.priceLabel}</span>
+          <Separator />
+          <div className="space-y-1">
+            <p className="flex flex-wrap items-baseline gap-3">
+              {product.discountPercent !== null && (
+                <span className="text-2xl text-red-700">-{product.discountPercent}%</span>
+              )}
+              <span className="text-3xl font-semibold">{product.priceLabel}</span>
+            </p>
             {product.compareAtPriceLabel && (
-              <s className="text-muted-foreground text-base">{product.compareAtPriceLabel}</s>
+              <p className="text-muted-foreground text-sm">
+                M.R.P.: <s>{product.compareAtPriceLabel}</s>
+              </p>
             )}
-          </p>
-          <p className="text-sm text-green-700">In stock, ready to ship</p>
+            <p className="text-muted-foreground text-sm">Inclusive of all taxes</p>
+          </div>
+          <ProductAssurances />
+          <ProductColors colors={product.colors} />
+          <Separator />
+          <div className="space-y-2">
+            <h2 className="font-semibold">About this item</h2>
+            <p className="text-muted-foreground leading-7">{product.description}</p>
+            {product.highlights.length > 0 && (
+              <ul className="list-disc space-y-1.5 pl-5 text-sm leading-6">
+                {product.highlights.map((highlight) => (
+                  <li key={highlight}>{highlight}</li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
-        <p className="text-muted-foreground leading-7">{product.description}</p>
-        <ProductPurchase product={product} />
-        <ProductAssurances />
-        <ProductSections sections={product.sections} />
+
+        <ProductBuyBox product={product} />
       </div>
+
+      <section aria-labelledby="information-heading" className="space-y-2">
+        <h2 id="information-heading" className="text-xl font-semibold">
+          Product information
+        </h2>
+        <ProductSections sections={product.sections} />
+      </section>
     </div>
   );
 }

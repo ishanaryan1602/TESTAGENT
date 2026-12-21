@@ -19,6 +19,14 @@ export function toProduct(product: ApiProduct): Product {
     priceLabel: formatPrice(product.priceCents),
     compareAtPriceLabel:
       product.compareAtPriceCents === null ? null : formatPrice(product.compareAtPriceCents),
+    discountPercent:
+      product.compareAtPriceCents === null
+        ? null
+        : Math.round(
+            ((product.compareAtPriceCents - product.priceCents) / product.compareAtPriceCents) *
+              100,
+          ),
+    highlights: product.highlights,
     images: product.images.length > 0 ? product.images : [imageUrl],
     colors: product.colors,
     sections: product.sections,
