@@ -16,7 +16,7 @@ interface CartState {
   items: CartItem[];
   /** False until the saved cart has been read in the browser, so pages do not flash an empty cart. */
   hydrated: boolean;
-  add: (product: CartProduct) => void;
+  add: (product: CartProduct, quantity?: number) => void;
   setQuantity: (productId: string, quantity: number) => void;
   remove: (productId: string) => void;
   clear: () => void;
@@ -27,7 +27,7 @@ export const useCartStore = create<CartState>()(
     (set) => ({
       items: [],
       hydrated: false,
-      add: (product) =>
+      add: (product, quantity = 1) =>
         set((state) => {
           const existing = state.items.find((item) => item.productId === product.id);
           if (!existing) {
@@ -35,14 +35,14 @@ export const useCartStore = create<CartState>()(
               productId: product.id,
               name: product.name,
               priceCents: product.priceCents,
-              quantity: 1,
+              quantity: Math.min(quantity, MAX_QUANTITY),
             };
             return { items: [...state.items, item] };
           }
           return {
             items: state.items.map((item) =>
               item.productId === product.id
-                ? { ...item, quantity: Math.min(item.quantity + 1, MAX_QUANTITY) }
+                ? { ...item, quantity: Math.min(item.quantity + quantity, MAX_QUANTITY) }
                 : item,
             ),
           };

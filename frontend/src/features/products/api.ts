@@ -1,6 +1,6 @@
 import 'server-only';
 import { apiRequest } from '@/lib/apiClient';
-import { unwrap } from '@/lib/bff';
+import { logFailure, unwrap } from '@/lib/bff';
 import { formatPrice } from '@/lib/format';
 import { createPageContext } from '@/lib/request-context';
 import type { ApiProduct, Product } from './types';
@@ -17,6 +17,18 @@ export function toProduct(product: ApiProduct): Product {
     imageUrl: product.imageUrl ?? placeholderImage(product.id),
     priceLabel: formatPrice(product.priceCents),
   };
+}
+
+/** Null when there is no such product, so the page can show not-found. Any other failure is thrown. */
+export async function fetchProduct(id: string): Promise<Product | null> {
+  const ctx = await createPageContext('products', '/products/[id]');
+  const result = await apiRequest<ApiProduct>(`/products/${encodeURIComponent(id)}`, ctx);
+  // A malformed id is rejected by the API's validation (400), which is also "no such product" to a visitor.
+  if (result.status === 404 || result.status === 400) {
+    logFailure(ctx, result);
+    return null;
+  }
+  return toProduct(unwrap(ctx, result));
 }
 
 /** Called from server components. A failure is logged and thrown, so error.tsx shows. */

@@ -17,6 +17,14 @@ describe('cart store', () => {
     ]);
   });
 
+  it('adds the given quantity at once', () => {
+    const { add } = useCartStore.getState();
+    add(shirt, 3);
+    add(shirt, 2);
+
+    expect(useCartStore.getState().items[0]?.quantity).toBe(5);
+  });
+
   it('never goes past the maximum quantity', () => {
     const { add, setQuantity } = useCartStore.getState();
     add(shirt);
