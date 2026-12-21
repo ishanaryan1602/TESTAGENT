@@ -15,6 +15,7 @@ export interface Product {
   name: string;
   description: string;
   priceCents: number;
+  category: string;
   imageUrl: string | null;
   /** The price before a discount, shown struck through next to priceCents. */
   compareAtPriceCents: number | null;

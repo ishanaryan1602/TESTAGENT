@@ -6,6 +6,7 @@ export function productFixture(
 ): Product {
   return {
     description: '',
+    category: 'General',
     imageUrl: null,
     compareAtPriceCents: null,
     highlights: [],

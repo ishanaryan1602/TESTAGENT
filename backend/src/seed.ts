@@ -44,6 +44,7 @@ const sections = ({ design, dimensions, weight, details, care }: Details) => [
 const products = [
   {
     name: 'Classic Tee',
+    category: 'Clothing',
     highlights: [
       'Soft combed cotton that stays comfortable all day',
       'Relaxed fit with dropped shoulders and a slightly longer body',
@@ -72,6 +73,7 @@ const products = [
   },
   {
     name: 'Canvas Backpack',
+    category: 'Bags',
     highlights: [
       'Padded sleeve that fits a 15 inch laptop',
       'Waxed cotton canvas that sheds light rain',
@@ -99,6 +101,7 @@ const products = [
   },
   {
     name: 'Running Shoes',
+    category: 'Footwear',
     highlights: [
       'Cushioned midsole for longer runs on the road',
       'Breathable knit upper that keeps feet cool',
@@ -127,6 +130,7 @@ const products = [
   },
   {
     name: 'Steel Water Bottle',
+    category: 'Drinkware',
     highlights: [
       'Double-wall steel keeps drinks cold for 24 hours and hot for 12',
       'Silicone-sealed cap that does not leak in a bag',
@@ -154,6 +158,7 @@ const products = [
   },
   {
     name: 'Wireless Earbuds',
+    category: 'Electronics',
     highlights: [
       'Active noise reduction for trains, offices and streets',
       '8 hours of playback and 24 more from the charging case',
@@ -182,6 +187,7 @@ const products = [
   },
   {
     name: 'Desk Lamp',
+    category: 'Home',
     highlights: [
       'Five brightness levels set with a touch strip',
       'Three colour temperatures from warm to daylight',

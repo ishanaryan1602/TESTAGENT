@@ -30,6 +30,7 @@ model Product {
   priceCents  Int
   imageUrl    String?
   // Shown on the product page. Colours and sections are JSON, read through Zod in the repository.
+  category    String      @default("General")
   compareAtPriceCents Int?
   highlights  String[]    @default([])
   images      String[]    @default([])
