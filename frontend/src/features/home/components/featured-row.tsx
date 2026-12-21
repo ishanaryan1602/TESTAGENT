@@ -6,7 +6,7 @@ export function FeaturedRow({ products }: { products: Product[] }) {
   return (
     <section
       aria-labelledby="featured-heading"
-      className="mx-auto w-full space-y-4 lg:w-[40%] lg:[&_img]:aspect-[1/3]"
+      className="mx-auto w-full space-y-4 lg:w-[40%] lg:[&_img]:aspect-[1/2]"
     >
       <h2 id="featured-heading" className="text-sm font-medium uppercase">
         Featured
