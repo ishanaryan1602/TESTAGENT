@@ -3,11 +3,23 @@ import { createPrisma } from './shared/prisma';
 
 // A one-off script, so it talks to Prisma directly instead of going through the module repositories.
 
-// Pictures come from picsum.photos: a stable URL per seed, but not matched to the product.
+// Free photos from Pexels, in the order of the products below.
 const BRAND = 'Linden & Co.';
 
+const PEXELS_IDS = [
+  [6046231, 12039633, 5746087, 37704850],
+  [9088788, 8249067, 15476977, 19850116],
+  [1456705, 29096399, 29096394, 40239444],
+  [1188649, 7879832, 7879851, 11031198],
+  [7417547, 37893956, 8457653, 16703772],
+  [1112598, 284951, 38986380, 20398191],
+] as const;
+
 const pictures = (n: number): string[] =>
-  [1, 2, 3, 4].map((view) => `https://picsum.photos/seed/testagent-${n}-${view}/800/800`);
+  PEXELS_IDS[n - 1].map(
+    (id) =>
+      `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`,
+  );
 
 interface Details {
   design: string;
