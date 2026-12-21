@@ -5,25 +5,25 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
 import { authenticate } from '../api';
 import { useAuthStore } from '../store';
 import type { AuthMode } from '../types';
 
 const COPY = {
   login: {
-    title: 'Sign in',
-    description: 'Welcome back.',
+    title: 'Welcome back',
+    description: 'Sign in to your account',
     submit: 'Sign in',
     switchText: 'New here?',
     switchLabel: 'Create an account',
     switchHref: '/register',
   },
   register: {
-    title: 'Create an account',
-    description: 'It only takes a moment.',
+    title: 'Create your account',
+    description: 'It only takes a moment',
     submit: 'Create account',
     switchText: 'Already have an account?',
     switchLabel: 'Sign in',
@@ -41,10 +41,16 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setPending(true);
     setErrors({});
 
     const data = new FormData(event.currentTarget);
+    // The API has no confirm field, so this one is checked here and never sent.
+    if (mode === 'register' && data.get('confirmPassword') !== data.get('password')) {
+      setErrors({ confirmPassword: 'Passwords do not match' });
+      return;
+    }
+
+    setPending(true);
     const result = await authenticate(mode, {
       email: String(data.get('email')),
       password: String(data.get('password')),
@@ -67,57 +73,62 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
   }
 
   return (
-    <Card className="animate-in fade-in mx-auto w-full max-w-sm duration-300">
-      <CardHeader>
-        <CardTitle>{copy.title}</CardTitle>
+    <Card className="animate-in fade-in duration-300">
+      <CardHeader className="text-center">
+        <CardTitle className="text-xl">{copy.title}</CardTitle>
         <CardDescription>{copy.description}</CardDescription>
       </CardHeader>
-      {/* The form wraps the card sections, so it has to supply the spacing the card normally adds between them. */}
-      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-(--card-spacing)">
-        <CardContent className="space-y-4">
-          {mode === 'register' && <Field name="name" label="Name" autoComplete="name" error={errors.name} />}
-          <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
-          <Field
-            name="password"
-            label="Password"
-            type="password"
-            autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-            error={errors.password}
-          />
-          {errors.form && (
-            <p role="alert" className="text-destructive text-sm">
-              {errors.form}
-            </p>
-          )}
-        </CardContent>
-        <CardFooter className="flex-col items-stretch gap-3">
-          <Button type="submit" disabled={pending}>
-            {pending ? 'Please wait…' : copy.submit}
-          </Button>
-          <p className="text-muted-foreground text-center text-sm">
-            {copy.switchText}{' '}
-            <Link href={copy.switchHref} className="text-foreground underline underline-offset-4">
-              {copy.switchLabel}
-            </Link>
-          </p>
-        </CardFooter>
-      </form>
+      <CardContent>
+        <form onSubmit={onSubmit} noValidate>
+          <FieldGroup>
+            {mode === 'register' && <TextField name="name" label="Full name" autoComplete="name" error={errors.name} />}
+            <TextField name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
+            <TextField
+              name="password"
+              label="Password"
+              type="password"
+              autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
+              error={errors.password}
+              hint={mode === 'register' ? 'Must be at least 8 characters long.' : undefined}
+            />
+            {mode === 'register' && (
+              <TextField
+                name="confirmPassword"
+                label="Confirm password"
+                type="password"
+                autoComplete="new-password"
+                error={errors.confirmPassword}
+              />
+            )}
+            {errors.form && <FieldError>{errors.form}</FieldError>}
+            <Field>
+              <Button type="submit" disabled={pending}>
+                {pending ? 'Please wait…' : copy.submit}
+              </Button>
+              <FieldDescription className="text-center">
+                {copy.switchText} <Link href={copy.switchHref}>{copy.switchLabel}</Link>
+              </FieldDescription>
+            </Field>
+          </FieldGroup>
+        </form>
+      </CardContent>
     </Card>
   );
 }
 
-interface FieldProps {
+interface TextFieldProps {
   name: string;
   label: string;
   type?: string;
   autoComplete: string;
   error?: string;
+  hint?: string;
 }
 
-function Field({ name, label, type = 'text', autoComplete, error }: FieldProps) {
+function TextField({ name, label, type = 'text', autoComplete, error, hint }: TextFieldProps) {
   return (
-    <div className="space-y-1.5">
-      <Label htmlFor={name}>{label}</Label>
+    <Field data-invalid={error ? true : undefined}>
+      <FieldLabel htmlFor={name}>{label}</FieldLabel>
       <Input
         id={name}
         name={name}
@@ -127,11 +138,8 @@ function Field({ name, label, type = 'text', autoComplete, error }: FieldProps) 
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${name}-error` : undefined}
       />
-      {error && (
-        <p id={`${name}-error`} className="text-destructive text-sm">
-          {error}
-        </p>
-      )}
-    </div>
+      {hint && !error && <FieldDescription>{hint}</FieldDescription>}
+      {error && <FieldError id={`${name}-error`}>{error}</FieldError>}
+    </Field>
   );
 }
