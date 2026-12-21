@@ -5,7 +5,6 @@ import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
 import { toast } from 'sonner';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel } from '@/components/ui/field';
 import { Input } from '@/components/ui/input';
 import { authenticate } from '../api';
@@ -14,16 +13,16 @@ import type { AuthMode } from '../types';
 
 const COPY = {
   login: {
-    title: 'Welcome back',
-    description: 'Sign in to your account',
+    title: 'Sign in',
+    description: 'Enter your email and password.',
     submit: 'Sign in',
     switchText: 'New here?',
-    switchLabel: 'Create an account',
+    switchLabel: 'Become a member',
     switchHref: '/register',
   },
   register: {
-    title: 'Create your account',
-    description: 'It only takes a moment',
+    title: 'Become a member',
+    description: 'Join us and get 20% off your first purchase.',
     submit: 'Create account',
     switchText: 'Already have an account?',
     switchLabel: 'Sign in',
@@ -73,12 +72,12 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
   }
 
   return (
-    <Card className="animate-in fade-in duration-300">
-      <CardHeader className="text-center">
-        <CardTitle className="text-xl">{copy.title}</CardTitle>
-        <CardDescription>{copy.description}</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="animate-in fade-in space-y-6 duration-300">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-bold">{copy.title}</h1>
+        <p className="text-muted-foreground text-sm">{copy.description}</p>
+      </div>
+      <div>
         <form onSubmit={onSubmit} noValidate>
           <FieldGroup>
             {mode === 'register' && (
@@ -110,7 +109,7 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
             )}
             {errors.form && <FieldError>{errors.form}</FieldError>}
             <Field>
-              <Button type="submit" disabled={pending}>
+              <Button type="submit" size="lg" disabled={pending}>
                 {pending ? 'Please wait…' : copy.submit}
               </Button>
               <FieldDescription className="text-center">
@@ -119,8 +118,8 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
             </Field>
           </FieldGroup>
         </form>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
 

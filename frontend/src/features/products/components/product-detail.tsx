@@ -1,8 +1,10 @@
+import { sizesFor } from '../sizes';
 import type { Product } from '../types';
 import { ProductAssurances } from './product-assurances';
 import { ProductColors } from './product-colors';
 import { ProductGallery } from './product-gallery';
 import { ProductPurchase } from './product-purchase';
+import { ProductSizes } from './product-sizes';
 import { ProductSections } from './product-sections';
 
 export function ProductDetail({ product }: { product: Product }) {
@@ -30,6 +32,7 @@ export function ProductDetail({ product }: { product: Product }) {
         </div>
 
         <ProductColors colors={product.colors} />
+        <ProductSizes sizes={sizesFor(product.category)} />
         <ProductPurchase product={product} />
         <ProductAssurances />
 
