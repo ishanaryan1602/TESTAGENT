@@ -1,30 +1,39 @@
-import { CategoryTiles } from '@/features/home/components/category-tiles';
+import { DuoBanner } from '@/features/home/components/duo-banner';
+import { FeaturedRow } from '@/features/home/components/featured-row';
 import { Hero } from '@/features/home/components/hero';
-import { MemberBanner } from '@/features/home/components/member-banner';
+import { NewIn } from '@/features/home/components/new-in';
 import { ProductSection } from '@/features/home/components/product-section';
 import { fetchProducts } from '@/features/products/api';
-import { categoriesOf } from '@/features/products/categories';
+import { categoriesOf, categoryHref } from '@/features/products/categories';
 import { matchesQuery } from '@/features/products/search';
-import { ProductGrid } from '@/features/products/components/product-grid';
 
-const NEW_ARRIVALS = 4;
+const FEATURED = 4;
 
 export default async function HomePage({ searchParams }: PageProps<'/'>) {
   const { category, q } = await searchParams;
   const selected = typeof category === 'string' ? category : undefined;
   const query = typeof q === 'string' ? q : undefined;
   const products = await fetchProducts();
+  const categories = categoriesOf(products);
 
-  const shown = products
-    .filter((product) => !selected || product.category === selected)
-    .filter((product) => !query || matchesQuery(product, query));
-  // The API lists the oldest first, so the newest are at the end.
-  const newest = products.slice(-NEW_ARRIVALS).reverse();
+  // A category or a search shows the matching products, not the home page.
+  if (selected || query) {
+    const shown = products
+      .filter((product) => !selected || product.category === selected)
+      .filter((product) => !query || matchesQuery(product, query));
+
+    return (
+      <ProductSection products={shown} categories={categories} selected={selected} query={query} />
+    );
+  }
+
+  const coverOf = (category: string) => products.find((p) => p.category === category)?.images[1];
+  const [first = '', second = ''] = categories;
 
   return (
-    <div className="space-y-12">
-      {/* The pictures run to the edges of the page, so they cancel the padding of the main area. */}
-      <div className="-mx-4 -mt-4">
+    // The pictures run to the edges of the page, so they cancel the padding of the main area.
+    <div className="-mx-4 -mt-4 space-y-12">
+      <div className="space-y-1">
         <Hero
           banners={[
             {
@@ -41,21 +50,17 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
             },
           ]}
         />
+        <DuoBanner
+          tiles={[
+            { title: first, href: categoryHref(first), image: coverOf(first) },
+            { title: second, href: categoryHref(second), image: coverOf(second) },
+          ]}
+        />
       </div>
-      <section id="new" aria-labelledby="new-heading" className="scroll-mt-24 space-y-4">
-        <h2 id="new-heading" className="text-xl font-bold">
-          New arrivals
-        </h2>
-        <ProductGrid products={newest} />
-      </section>
-      <CategoryTiles products={products} />
-      <MemberBanner />
-      <ProductSection
-        products={shown}
-        categories={categoriesOf(products)}
-        selected={selected}
-        query={query}
-      />
+      <NewIn products={products} />
+      <div className="px-4">
+        <FeaturedRow products={products.slice(0, FEATURED)} />
+      </div>
     </div>
   );
 }
