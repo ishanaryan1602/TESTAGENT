@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +14,6 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { Skeleton } from '@/components/ui/skeleton';
-import { SidebarMenuButton, SidebarMenuItem } from '@/components/ui/sidebar';
-import { LogIn, User } from 'lucide-react';
 import { logout } from '../api';
 import { useAuthStore } from '../store';
 
@@ -24,16 +23,13 @@ export function AccountMenu() {
   const status = useAuthStore((state) => state.status);
   const setUser = useAuthStore((state) => state.setUser);
 
-  if (status === 'unknown') return <Skeleton className="h-8 w-full" />;
+  if (status === 'unknown') return <Skeleton className="h-8 w-20" />;
 
   if (!user) {
     return (
-      <SidebarMenuItem>
-        <SidebarMenuButton render={<Link href="/login" />}>
-          <LogIn />
-          <span>Sign in</span>
-        </SidebarMenuButton>
-      </SidebarMenuItem>
+      <Button render={<Link href="/login" />} nativeButton={false} variant="outline" size="sm">
+        Sign in
+      </Button>
     );
   }
 
@@ -45,20 +41,15 @@ export function AccountMenu() {
   }
 
   return (
-    <SidebarMenuItem>
-      <DropdownMenu>
-        <DropdownMenuTrigger render={<SidebarMenuButton />}>
-          <User />
-          <span>{user.name}</span>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent side="top" align="start">
-          <DropdownMenuGroup>
-            <DropdownMenuLabel className="truncate">{user.email}</DropdownMenuLabel>
-          </DropdownMenuGroup>
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={onSignOut}>Sign out</DropdownMenuItem>
-        </DropdownMenuContent>
-      </DropdownMenu>
-    </SidebarMenuItem>
+    <DropdownMenu>
+      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>{user.name}</DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuGroup>
+          <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+        </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem onClick={onSignOut}>Sign out</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
