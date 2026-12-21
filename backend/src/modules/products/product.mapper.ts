@@ -11,14 +11,16 @@ const sectionsSchema = z.array(
 );
 
 /** A row as the database returns it. The JSON columns are unchecked until they pass through here. */
-export type ProductRow = Omit<Product, 'colors' | 'sections'> & {
+export type ProductRow = Omit<Product, 'colors' | 'sections' | 'features'> & {
+  highlights: string[];
   colors: unknown;
   sections: unknown;
 };
 
-export function toProduct(row: ProductRow): Product {
+export function toProduct({ highlights, ...row }: ProductRow): Product {
   return {
     ...row,
+    features: highlights,
     colors: colorsSchema.parse(row.colors),
     sections: sectionsSchema.parse(row.sections),
   };

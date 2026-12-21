@@ -9,7 +9,7 @@ export function productFixture(
     category: 'General',
     imageUrl: null,
     compareAtPriceCents: null,
-    highlights: [],
+    features: [],
     images: [],
     colors: [],
     sections: [],
