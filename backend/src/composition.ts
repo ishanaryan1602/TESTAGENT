@@ -1,6 +1,11 @@
 import type { Express } from 'express';
 import { createV1Router } from './api/v1';
 import { createApp } from './app';
+import { AuthController } from './modules/auth/auth.controller';
+import { PrismaAuthRepository } from './modules/auth/auth.repository';
+import { createAuthRouter } from './modules/auth/auth.router';
+import { BcryptPasswordHasher, JwtTokenService } from './modules/auth/auth.security';
+import { AuthService } from './modules/auth/auth.service';
 import { HealthController } from './modules/health/health.controller';
 import { createHealthRouter } from './modules/health/health.router';
 import { HealthService } from './modules/health/health.service';
@@ -9,6 +14,7 @@ import { PrismaProductRepository } from './modules/products/product.repository';
 import { createProductRouter } from './modules/products/product.router';
 import { ProductService } from './modules/products/product.service';
 import { config } from './shared/config';
+import { createAuthenticate } from './shared/middleware/authenticate.middleware';
 import { getLogger } from './shared/logger';
 import { createPrisma } from './shared/prisma';
 
@@ -23,11 +29,20 @@ export function composeApp(): Composed {
   const prisma = createPrisma(config.DATABASE_URL);
   const healthController = new HealthController(new HealthService());
 
+  const authService = new AuthService(
+    new PrismaAuthRepository(prisma),
+    new BcryptPasswordHasher(),
+    new JwtTokenService(config.JWT_SECRET, config.JWT_EXPIRES_IN_SECONDS),
+  );
+  const authController = new AuthController(authService);
+  const authenticate = createAuthenticate(authService);
+
   const productService = new ProductService(new PrismaProductRepository(prisma));
   const productController = new ProductController(productService);
 
   const v1Router = createV1Router({
     health: createHealthRouter(healthController),
+    auth: createAuthRouter(authController, authenticate),
     products: createProductRouter(productController),
   });
 
