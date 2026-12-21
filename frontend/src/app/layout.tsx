@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Geist } from 'next/font/google';
 import { MotionProvider } from '@/components/motion-provider';
-import { Navbar } from '@/components/navbar';
 import { Toaster } from '@/components/ui/sonner';
 import { AuthHydrator } from '@/features/auth/components/auth-hydrator';
 import { getCurrentUser } from '@/features/auth/server';
@@ -26,8 +25,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <MotionProvider>
           <AuthHydrator user={user} />
           <CartHydrator />
-          <Navbar />
-          <main className="mx-auto max-w-5xl p-4">{children}</main>
+          {children}
         </MotionProvider>
         <Toaster />
       </body>
