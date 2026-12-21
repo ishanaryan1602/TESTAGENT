@@ -20,3 +20,8 @@ export async function createContext(
     route,
   };
 }
+
+/** The same context for a server component, which has no Request object to read. */
+export async function createPageContext(module: string, route: string): Promise<BffContext> {
+  return { requestId: randomUUID(), token: await readToken(), module, method: 'GET', route };
+}

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ApiResult } from './api-types';
-import { respond, type BffContext } from './bff';
+import { respond, unwrap, type BffContext } from './bff';
 
 const ctx: BffContext = {
   requestId: 'req-12345678',
@@ -56,5 +56,24 @@ describe('respond', () => {
     });
 
     expect(JSON.parse(String(lines.mock.calls[0]?.[0])).level).toBe('error');
+  });
+});
+
+describe('unwrap', () => {
+  it('returns the data of a success', () => {
+    const data = unwrap(ctx, { status: 200, body: { success: true, data: [1, 2], requestId: ctx.requestId } });
+
+    expect(data).toEqual([1, 2]);
+  });
+
+  it('logs a failure once and throws its message', () => {
+    const lines = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const result: ApiResult<never> = {
+      status: 500,
+      body: { success: false, error: { code: 'INTERNAL_ERROR', message: 'Internal server error' }, requestId: ctx.requestId },
+    };
+
+    expect(() => unwrap(ctx, result)).toThrow('Internal server error');
+    expect(lines).toHaveBeenCalledTimes(1);
   });
 });
