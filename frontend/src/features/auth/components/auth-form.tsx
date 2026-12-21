@@ -72,7 +72,8 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
         <CardTitle>{copy.title}</CardTitle>
         <CardDescription>{copy.description}</CardDescription>
       </CardHeader>
-      <form onSubmit={onSubmit} noValidate>
+      {/* The form wraps the card sections, so it has to supply the spacing the card normally adds between them. */}
+      <form onSubmit={onSubmit} noValidate className="flex flex-col gap-(--card-spacing)">
         <CardContent className="space-y-4">
           {mode === 'register' && <Field name="name" label="Name" autoComplete="name" error={errors.name} />}
           <Field name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
@@ -89,7 +90,7 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
             </p>
           )}
         </CardContent>
-        <CardFooter className="flex-col items-stretch gap-3 pt-4">
+        <CardFooter className="flex-col items-stretch gap-3">
           <Button type="submit" disabled={pending}>
             {pending ? 'Please wait…' : copy.submit}
           </Button>

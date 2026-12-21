@@ -98,7 +98,7 @@ function OrderForm({ items, onPlaced }: { items: CartItem[]; onPlaced: (order: O
         <CardTitle>Order summary</CardTitle>
         <CardDescription>The final price is worked out when you place the order.</CardDescription>
       </CardHeader>
-      <form onSubmit={onSubmit}>
+      <form onSubmit={onSubmit} className="flex flex-col gap-(--card-spacing)">
         <CardContent className="space-y-4">
           <ul className="space-y-2 text-sm">
             {items.map((item) => (
@@ -131,7 +131,7 @@ function OrderForm({ items, onPlaced }: { items: CartItem[]; onPlaced: (order: O
             )}
           </div>
         </CardContent>
-        <CardFooter className="pt-4">
+        <CardFooter>
           <Button type="submit" disabled={pending} className="w-full">
             {pending ? 'Placing order…' : 'Place order'}
           </Button>
