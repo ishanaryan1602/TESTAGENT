@@ -1,0 +1,26 @@
+import 'dotenv/config';
+import { z } from 'zod';
+
+const envSchema = z.object({
+  NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+  PORT: z.coerce.number().int().positive().default(4000),
+  LOG_LEVEL: z.enum(['error', 'warn', 'info', 'debug']).default('info'),
+  LOG_DIR: z.string().min(1).default('logs'),
+  CORS_ORIGIN: z.string().min(1).default('http://localhost:3000'),
+  RATE_LIMIT_WINDOW_MS: z.coerce
+    .number()
+    .int()
+    .positive()
+    .default(15 * 60 * 1000),
+  RATE_LIMIT_MAX: z.coerce.number().int().positive().default(300),
+});
+
+const result = envSchema.safeParse(process.env);
+
+// The logger depends on this file, so a bad environment is reported by throwing, not logging.
+if (!result.success) {
+  const problems = result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+  throw new Error(`Invalid environment variables: ${problems.join('; ')}`);
+}
+
+export const config = result.data;
