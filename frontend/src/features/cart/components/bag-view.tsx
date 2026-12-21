@@ -85,7 +85,7 @@ export function BagView({ products }: { products: Product[] }) {
               {!user && <p>Sign in to save or access already saved items in your shopping bag.</p>}
             </div>
           ) : (
-            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),300px))] justify-center gap-6">
+            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),300px))] justify-start gap-6">
               {items.map((item) => (
                 <BagLine
                   key={item.productId}
