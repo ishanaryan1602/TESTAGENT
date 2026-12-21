@@ -16,7 +16,7 @@ export function Navbar({ products }: { products: Product[] }) {
     <header className="bg-background text-foreground sticky top-0 z-40">
       <nav aria-label="Main" className="flex h-14 w-full items-center gap-8 px-4 md:h-16">
         <MobileMenu categories={categories} />
-        <Link href="/" className="text-sale text-2xl font-extrabold tracking-tight italic">
+        <Link href="/" className="text-base uppercase">
           TESTAGENT
         </Link>
         <ul className="hidden gap-6 text-base uppercase md:flex">
