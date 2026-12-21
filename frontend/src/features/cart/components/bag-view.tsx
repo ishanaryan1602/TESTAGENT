@@ -8,26 +8,16 @@ import { useAuthStore } from '@/features/auth/store';
 import type { Product } from '@/features/products/types';
 import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
 import { formatPrice } from '@/lib/format';
-import { cn } from '@/lib/utils';
 import { cartSubtotal, useCartStore } from '../store';
 import type { CartItem } from '../types';
 
 const PAYMENTS = ['Visa', 'Mastercard', 'Cash on delivery', 'UPI'] as const;
 
-function BagLine({
-  item,
-  image,
-  featured,
-}: {
-  item: CartItem;
-  image: string | undefined;
-  /** The first item gets a wider tile, so the grid is not all the same size. */
-  featured: boolean;
-}) {
+function BagLine({ item, image }: { item: CartItem; image: string | undefined }) {
   const setQuantity = useCartStore((state) => state.setQuantity);
 
   return (
-    <li className={cn('space-y-3 border p-3', featured && 'xl:col-span-2')}>
+    <li className="bg-background space-y-3 p-3 shadow-lg ring-1 ring-black/5">
       <div className="relative">
         <Link href={`/products/${item.productId}`} aria-label={item.name}>
           {image ? (
@@ -95,12 +85,11 @@ export function BagView({ products }: { products: Product[] }) {
               {!user && <p>Sign in to save or access already saved items in your shopping bag.</p>}
             </div>
           ) : (
-            <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
-              {items.map((item, index) => (
+            <ul className="grid grid-cols-[repeat(auto-fit,minmax(min(240px,100%),300px))] justify-center gap-6">
+              {items.map((item) => (
                 <BagLine
                   key={item.productId}
                   item={item}
-                  featured={index === 0}
                   image={products.find((product) => product.id === item.productId)?.images[0]}
                 />
               ))}
