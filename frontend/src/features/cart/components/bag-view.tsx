@@ -31,7 +31,7 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
           name={item.name}
           className="absolute top-0 right-0 text-white"
         />
-        <div className="bg-background absolute bottom-3 left-1/2 flex h-10 w-1/2 -translate-x-1/2 items-center justify-between px-1">
+        <div className="bg-background absolute right-3 bottom-3 flex h-10 w-1/2 items-center justify-between px-1">
           <Button
             variant="ghost"
             size="icon"
@@ -75,7 +75,7 @@ export function BagView({ products }: { products: Product[] }) {
   if (!hydrated) return <Skeleton className="h-48 w-full" />;
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6">
+    <div className="space-y-6">
       <p className="border px-6 py-4 text-sm uppercase">Free delivery above ₹999</p>
       <div className="grid gap-12 lg:grid-cols-[minmax(0,2.67fr)_minmax(0,1fr)]">
         <div>
