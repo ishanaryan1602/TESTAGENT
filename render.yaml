@@ -1,0 +1,29 @@
+# Backend and database on Render. The frontend is deployed separately on Vercel.
+databases:
+  - name: testagent-db
+    plan: free
+    databaseName: testagent
+    user: testagent
+
+services:
+  - type: web
+    name: testagent-backend
+    runtime: node
+    plan: free
+    rootDir: backend
+    # Dev dependencies are needed to build (typescript) and to run prisma and the seed.
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build && npx prisma migrate deploy && npm run db:seed
+    startCommand: npm start
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: testagent-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+      # Set in the Render dashboard: the Vercel site that may call the API.
+      - key: CORS_ORIGIN
+        sync: false
