@@ -26,7 +26,7 @@ export function NewIn({ products }: { products: Product[] }) {
                 src={src}
                 alt=""
                 loading="lazy"
-                className="bg-muted aspect-[3/4] w-full object-cover"
+                className="bg-muted aspect-[4/3] w-full object-cover"
               />
             </Link>
           </li>

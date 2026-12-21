@@ -8,7 +8,7 @@ export function ProductGallery({ name, images }: { name: string; images: string[
             src={src}
             alt={`${name}, picture ${index + 1}`}
             loading={index < 2 ? 'eager' : 'lazy'}
-            className="bg-muted aspect-[9/10] w-full object-cover"
+            className="bg-muted aspect-[4/3] w-full object-cover"
           />
         </li>
       ))}

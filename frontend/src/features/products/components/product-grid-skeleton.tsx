@@ -7,7 +7,7 @@ export function ProductGridSkeleton() {
       aria-hidden
     >
       {Array.from({ length: 6 }, (_, index) => (
-        <Skeleton key={index} className="aspect-[3/4] w-full" />
+        <Skeleton key={index} className="aspect-[4/3] w-full" />
       ))}
     </div>
   );

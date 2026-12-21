@@ -29,7 +29,7 @@ export function ProductColors({ colors }: { colors: ProductColor[] }) {
             aria-label={option.name}
             onClick={() => setColor(option.name)}
             className={cn(
-              'focus-visible:ring-ring aspect-[2/3] border-r border-b border-white/30 p-2 outline-none focus-visible:ring-2',
+              'focus-visible:ring-ring aspect-[4/3] border-r border-b border-white/30 p-2 outline-none focus-visible:ring-2',
               color === option.name && 'ring-foreground ring-2 ring-inset',
             )}
           >

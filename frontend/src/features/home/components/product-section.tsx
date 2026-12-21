@@ -18,7 +18,7 @@ export function ProductSection({ products, categories, selected, query }: Produc
 
   return (
     <section id="products" aria-labelledby="all-heading" className="scroll-mt-24 space-y-4">
-      <h2 id="all-heading" className="text-xl font-bold">
+      <h2 id="all-heading" className="sr-only">
         {query ? `Results for "${query}"` : (selected ?? 'All products')}
       </h2>
       <nav aria-label="Categories" className="flex flex-wrap gap-2">

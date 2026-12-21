@@ -17,7 +17,7 @@ export function ProductCard({ product }: { product: Product }) {
             src={product.imageUrl}
             alt=""
             loading="lazy"
-            className="block aspect-[3/4] w-full object-cover"
+            className="block aspect-[4/3] w-full object-cover"
           />
         </Link>
         <WishlistButton
