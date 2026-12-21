@@ -16,13 +16,14 @@ export function AddToCartButton({
 
   return (
     <Button
+      variant="outline"
       className={className}
       onClick={() => {
         add(product);
-        toast.success(`${product.name} added to your cart`);
+        toast.success(`${product.name} added to your shopping bag`);
       }}
     >
-      Add to cart
+      Add
     </Button>
   );
 }

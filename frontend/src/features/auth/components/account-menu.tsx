@@ -27,7 +27,7 @@ export function AccountMenu() {
 
   if (!user) {
     return (
-      <Button render={<Link href="/login" />} nativeButton={false} variant="outline" size="sm">
+      <Button render={<Link href="/login" />} nativeButton={false} variant="ghost" size="sm">
         Sign in
       </Button>
     );
@@ -42,7 +42,7 @@ export function AccountMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="outline" size="sm" />}>
+      <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
         {user.name}
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">

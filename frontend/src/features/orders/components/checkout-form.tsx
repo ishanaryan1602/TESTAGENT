@@ -57,7 +57,7 @@ export function CheckoutForm() {
 function EmptyCart() {
   return (
     <div className="space-y-3">
-      <p className="text-muted-foreground">Your cart is empty.</p>
+      <p className="text-muted-foreground">Your shopping bag is empty.</p>
       <Button render={<Link href="/" />} nativeButton={false} variant="outline">
         Back to the shop
       </Button>

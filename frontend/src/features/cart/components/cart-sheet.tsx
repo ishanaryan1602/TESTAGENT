@@ -1,7 +1,7 @@
 'use client';
 
 import { AnimatePresence, m } from 'framer-motion';
-import { Minus, Plus, ShoppingCart, Trash2 } from 'lucide-react';
+import { Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import Link from 'next/link';
 import { useState } from 'react';
 import { Badge } from '@/components/ui/badge';
@@ -69,9 +69,11 @@ export function CartSheet() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger
-        render={<Button variant="ghost" size="icon" className="relative" aria-label="Open cart" />}
+        render={
+          <Button variant="ghost" size="icon" className="relative" aria-label="Open shopping bag" />
+        }
       >
-        <ShoppingCart />
+        <ShoppingBag />
         {hydrated && count > 0 && (
           <Badge className="absolute -top-1 -right-1 h-4 min-w-4 px-1 text-[0.65rem]">
             {count}
@@ -80,7 +82,7 @@ export function CartSheet() {
       </SheetTrigger>
       <SheetContent side="right" className="flex w-full flex-col sm:max-w-md">
         <SheetHeader>
-          <SheetTitle>Your cart</SheetTitle>
+          <SheetTitle>Shopping bag</SheetTitle>
           <SheetDescription>
             {hydrated ? `${count} item${count === 1 ? '' : 's'}` : 'Loading'}
           </SheetDescription>
@@ -93,7 +95,7 @@ export function CartSheet() {
               <Skeleton className="h-10 w-full" />
             </div>
           ) : items.length === 0 ? (
-            <p className="text-muted-foreground py-6 text-sm">Your cart is empty.</p>
+            <p className="text-muted-foreground py-6 text-sm">Your shopping bag is empty.</p>
           ) : (
             <ul className="divide-border divide-y">
               <AnimatePresence initial={false}>
@@ -116,7 +118,7 @@ export function CartSheet() {
               nativeButton={false}
               onClick={() => setOpen(false)}
             >
-              Checkout
+              Continue to checkout
             </Button>
           </SheetFooter>
         )}
