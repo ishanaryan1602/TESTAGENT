@@ -20,7 +20,7 @@ export function SuggestedProducts({
       <h2 id="suggested-heading" className="px-4 text-sm font-medium uppercase">
         {title}
       </h2>
-      <ul className="flex snap-x gap-1 overflow-x-auto">
+      <ul className="flex snap-x gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {products.map((product) => (
           <li
             key={product.id}
