@@ -1,3 +1,4 @@
+import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
 import { sizesFor } from '../sizes';
 import type { Product } from '../types';
 import { ProductColors } from './product-colors';
@@ -20,7 +21,10 @@ export function ProductDetail({ product }: { product: Product }) {
                 -{product.discountPercent}%
               </span>
             )}
-            <h1 className="text-lg uppercase">{product.name}</h1>
+            <div className="flex items-start justify-between gap-4">
+              <h1 className="text-lg uppercase">{product.name}</h1>
+              <WishlistButton productId={product.id} name={product.name} className="-mt-2 -mr-2" />
+            </div>
             <p className="flex flex-wrap items-baseline gap-2">
               <span className={product.discountPercent !== null ? 'text-sale' : undefined}>
                 {product.priceLabel}

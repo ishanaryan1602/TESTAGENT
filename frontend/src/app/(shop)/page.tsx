@@ -4,16 +4,20 @@ import { MemberBanner } from '@/features/home/components/member-banner';
 import { ProductSection } from '@/features/home/components/product-section';
 import { fetchProducts } from '@/features/products/api';
 import { categoriesOf } from '@/features/products/categories';
+import { matchesQuery } from '@/features/products/search';
 import { ProductGrid } from '@/features/products/components/product-grid';
 
 const NEW_ARRIVALS = 4;
 
 export default async function HomePage({ searchParams }: PageProps<'/'>) {
-  const { category } = await searchParams;
+  const { category, q } = await searchParams;
   const selected = typeof category === 'string' ? category : undefined;
+  const query = typeof q === 'string' ? q : undefined;
   const products = await fetchProducts();
 
-  const shown = selected ? products.filter((product) => product.category === selected) : products;
+  const shown = products
+    .filter((product) => !selected || product.category === selected)
+    .filter((product) => !query || matchesQuery(product, query));
   // The API lists the oldest first, so the newest are at the end.
   const newest = products.slice(-NEW_ARRIVALS).reverse();
 
@@ -46,7 +50,12 @@ export default async function HomePage({ searchParams }: PageProps<'/'>) {
       </section>
       <CategoryTiles products={products} />
       <MemberBanner />
-      <ProductSection products={shown} categories={categoriesOf(products)} selected={selected} />
+      <ProductSection
+        products={shown}
+        categories={categoriesOf(products)}
+        selected={selected}
+        query={query}
+      />
     </div>
   );
 }

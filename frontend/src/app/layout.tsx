@@ -5,6 +5,7 @@ import { Toaster } from '@/components/ui/sonner';
 import { AuthHydrator } from '@/features/auth/components/auth-hydrator';
 import { getCurrentUser } from '@/features/auth/server';
 import { CartHydrator } from '@/features/cart/components/cart-hydrator';
+import { WishlistHydrator } from '@/features/wishlist/components/wishlist-hydrator';
 import { cn } from '@/lib/utils';
 import './globals.css';
 
@@ -25,6 +26,7 @@ export default async function RootLayout({ children }: LayoutProps<'/'>) {
         <MotionProvider>
           <AuthHydrator user={user} />
           <CartHydrator />
+          <WishlistHydrator />
           {children}
         </MotionProvider>
         <Toaster />

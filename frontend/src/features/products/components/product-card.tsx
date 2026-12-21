@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { AddToCartButton } from '@/features/cart/components/add-to-cart-button';
+import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
 import type { Product } from '../types';
 
 const SHOWN_COLOURS = 3;
@@ -20,9 +20,10 @@ export function ProductCard({ product }: { product: Product }) {
             className="block aspect-[3/4] w-full object-cover"
           />
         </Link>
-        <AddToCartButton
-          className="absolute inset-x-2 bottom-2 transition-opacity md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100"
-          product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
+        <WishlistButton
+          productId={product.id}
+          name={product.name}
+          className="absolute right-1 bottom-1 text-white"
         />
       </div>
       <div className="space-y-1 px-3 pt-3 text-sm">

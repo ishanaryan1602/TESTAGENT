@@ -5,7 +5,9 @@ import { AccountMenu } from '@/features/auth/components/account-menu';
 import { BagLink } from '@/features/cart/components/bag-link';
 import { categoriesOf, categoryHref } from '@/features/products/categories';
 import type { Product } from '@/features/products/types';
+import { WishlistLink } from '@/features/wishlist/components/wishlist-link';
 import { MobileMenu } from './mobile-menu';
+import { SearchPanel } from './search-panel';
 
 // "dark" gives this header and everything inside it the dark colours, whatever the page theme is.
 export function Navbar({ products }: { products: Product[] }) {
@@ -31,7 +33,9 @@ export function Navbar({ products }: { products: Product[] }) {
           ))}
         </ul>
         <div className="ml-auto flex items-center gap-1">
+          <SearchPanel popular={categories} />
           <AccountMenu />
+          <WishlistLink />
           <BagLink />
         </div>
       </nav>
