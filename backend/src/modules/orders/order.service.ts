@@ -4,7 +4,7 @@ import { NotFoundError, ValidationError } from '../../shared/errors';
 import type { CreateOrderInput } from './order.schemas';
 import type { Order, OrderItem, OrderRepository } from './order.types';
 
-interface Discount {
+interface CouponDiscount {
   couponCode: string | null;
   discountCents: number;
 }
@@ -61,12 +61,17 @@ export class OrderService {
     }
 
     if (unknown.length > 0) {
-      throw new ValidationError(unknown.map((id) => ({ field: 'items', issue: `Unknown product ${id}` })));
+      throw new ValidationError(
+        unknown.map((id) => ({ field: 'items', issue: `Unknown product ${id}` })),
+      );
     }
     return items;
   }
 
-  private async applyCoupon(code: string | undefined, subtotalCents: number): Promise<Discount> {
+  private async applyCoupon(
+    code: string | undefined,
+    subtotalCents: number,
+  ): Promise<CouponDiscount> {
     if (!code) return { couponCode: null, discountCents: 0 };
 
     const coupon = await this.coupons.getActiveByCode(code);
