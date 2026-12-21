@@ -1,12 +1,10 @@
 import { Router } from 'express';
 
-export interface V1Routers {
-  health: Router;
-}
-
 /** Every route under /api/v1. A breaking change gets a new folder (v2) instead of editing this one. */
-export function createV1Router(routers: V1Routers): Router {
+export function createV1Router(routers: Record<string, Router>): Router {
   const router = Router();
-  router.use('/health', routers.health);
+  for (const [path, moduleRouter] of Object.entries(routers)) {
+    router.use(`/${path}`, moduleRouter);
+  }
   return router;
 }

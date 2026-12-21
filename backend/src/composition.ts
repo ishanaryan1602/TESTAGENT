@@ -4,6 +4,10 @@ import { createApp } from './app';
 import { HealthController } from './modules/health/health.controller';
 import { createHealthRouter } from './modules/health/health.router';
 import { HealthService } from './modules/health/health.service';
+import { ProductController } from './modules/products/product.controller';
+import { PrismaProductRepository } from './modules/products/product.repository';
+import { createProductRouter } from './modules/products/product.router';
+import { ProductService } from './modules/products/product.service';
 import { config } from './shared/config';
 import { getLogger } from './shared/logger';
 import { createPrisma } from './shared/prisma';
@@ -19,7 +23,13 @@ export function composeApp(): Composed {
   const prisma = createPrisma(config.DATABASE_URL);
   const healthController = new HealthController(new HealthService());
 
-  const v1Router = createV1Router({ health: createHealthRouter(healthController) });
+  const productService = new ProductService(new PrismaProductRepository(prisma));
+  const productController = new ProductController(productService);
+
+  const v1Router = createV1Router({
+    health: createHealthRouter(healthController),
+    products: createProductRouter(productController),
+  });
 
   const app = createApp({
     v1Router,
