@@ -1,7 +1,9 @@
 import 'server-only';
 import { isApiResponse, type ApiResponse, type ApiResult } from './api-types';
+import { getLogger } from './logger';
 
 const TIMEOUT_MS = 10_000;
+const log = getLogger('api-client');
 
 export interface ApiRequestOptions {
   requestId: string;
@@ -26,9 +28,12 @@ export async function apiRequest<T>(
   path: string,
   { requestId, method = 'GET', body, token }: ApiRequestOptions,
 ): Promise<ApiResult<T>> {
+  // Outside the try on purpose: a missing API_URL is a setup mistake and must fail loudly.
+  const url = `${apiBaseUrl()}/api/v1${path}`;
+
   let response: Response;
   try {
-    response = await fetch(`${apiBaseUrl()}/api/v1${path}`, {
+    response = await fetch(url, {
       method,
       headers: {
         'content-type': 'application/json',
@@ -39,7 +44,16 @@ export async function apiRequest<T>(
       cache: 'no-store',
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
-  } catch {
+  } catch (error) {
+    // The browser only gets a generic message. The real reason (refused, timed out, DNS) goes to the log.
+    const cause = error instanceof Error ? (error.cause ?? error) : error;
+    log.error('API request failed', {
+      requestId,
+      method,
+      route: path,
+      code: 'UPSTREAM_UNAVAILABLE',
+      cause: cause instanceof Error ? `${cause.name}: ${cause.message}` : String(cause),
+    });
     return upstreamFailure('UPSTREAM_UNAVAILABLE', 'The API could not be reached', requestId);
   }
 

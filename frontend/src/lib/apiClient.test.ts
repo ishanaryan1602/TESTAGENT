@@ -32,13 +32,28 @@ describe('apiRequest', () => {
     expect(await apiRequest('/products/x', { requestId })).toEqual({ status: 404, body: failure });
   });
 
-  it('turns an unreachable API into a 502 failure instead of throwing', async () => {
-    mockFetch(() => Promise.reject(new TypeError('fetch failed')));
+  it('turns an unreachable API into a 502 failure and logs the real reason', async () => {
+    const lines = vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const refused = Object.assign(new TypeError('fetch failed'), { cause: new Error('connect ECONNREFUSED 127.0.0.1:4000') });
+    mockFetch(() => Promise.reject(refused));
 
     const result = await apiRequest('/products', { requestId });
 
     expect(result.status).toBe(502);
     expect(result.body).toMatchObject({ success: false, error: { code: 'UPSTREAM_UNAVAILABLE' }, requestId });
+    expect(JSON.parse(String(lines.mock.calls[0]?.[0]))).toMatchObject({
+      level: 'error',
+      requestId,
+      cause: 'Error: connect ECONNREFUSED 127.0.0.1:4000',
+    });
+    lines.mockRestore();
+  });
+
+  it('throws when API_URL is not set, because that is a setup mistake', async () => {
+    vi.stubEnv('API_URL', '');
+
+    await expect(apiRequest('/products', { requestId })).rejects.toThrow('API_URL is not set');
+    vi.unstubAllEnvs();
   });
 
   it('turns a reply that is not the API shape into a 502 failure', async () => {
