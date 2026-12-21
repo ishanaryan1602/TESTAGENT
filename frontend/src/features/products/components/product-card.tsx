@@ -5,12 +5,12 @@ import type { Product } from '../types';
 export function ProductCard({ product }: { product: Product }) {
   return (
     // Fades in with CSS, so there is no JavaScript to run for the animation.
-    <Card className="animate-in fade-in duration-300">
+    <Card className="animate-in fade-in h-full duration-300">
       <CardHeader>
         <CardTitle>{product.name}</CardTitle>
-        <CardDescription>{product.description}</CardDescription>
+        <CardDescription className="line-clamp-2">{product.description}</CardDescription>
       </CardHeader>
-      <CardFooter className="justify-between gap-2">
+      <CardFooter className="mt-auto justify-between gap-2">
         <span className="font-medium">{product.priceLabel}</span>
         <AddToCartButton
           product={{ id: product.id, name: product.name, priceCents: product.priceCents }}
