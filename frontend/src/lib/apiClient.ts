@@ -1,5 +1,5 @@
 import 'server-only';
-import type { ApiResponse, ApiResult } from './api-types';
+import { isApiResponse, type ApiResponse, type ApiResult } from './api-types';
 
 const TIMEOUT_MS = 10_000;
 
@@ -15,10 +15,6 @@ function apiBaseUrl(): string {
   const url = process.env.API_URL;
   if (!url) throw new Error('API_URL is not set');
   return url.replace(/\/$/, '');
-}
-
-function isApiResponse(value: unknown): value is ApiResponse<unknown> {
-  return typeof value === 'object' && value !== null && 'success' in value && 'requestId' in value;
 }
 
 function upstreamFailure(code: string, message: string, requestId: string): ApiResult<never> {

@@ -23,3 +23,8 @@ export interface ApiResult<T> {
   status: number;
   body: ApiResponse<T>;
 }
+
+/** True when a parsed JSON value has the shape of the API's success or failure body. */
+export function isApiResponse(value: unknown): value is ApiResponse<unknown> {
+  return typeof value === 'object' && value !== null && 'success' in value && 'requestId' in value;
+}
