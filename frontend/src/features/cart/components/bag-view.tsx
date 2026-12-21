@@ -8,54 +8,41 @@ import { useAuthStore } from '@/features/auth/store';
 import type { Product } from '@/features/products/types';
 import { WishlistButton } from '@/features/wishlist/components/wishlist-button';
 import { formatPrice } from '@/lib/format';
+import { cn } from '@/lib/utils';
 import { cartSubtotal, useCartStore } from '../store';
 import type { CartItem } from '../types';
 
 const PAYMENTS = ['Visa', 'Mastercard', 'Cash on delivery', 'UPI'] as const;
 
-function BagLine({ item, image }: { item: CartItem; image: string | undefined }) {
+function BagLine({
+  item,
+  image,
+  featured,
+}: {
+  item: CartItem;
+  image: string | undefined;
+  /** The first item gets a wider tile, so the grid is not all the same size. */
+  featured: boolean;
+}) {
   const setQuantity = useCartStore((state) => state.setQuantity);
 
   return (
-    <li className="flex gap-4 py-3">
-      <div className="w-[171px] shrink-0 space-y-3">
-        <div className="relative">
-          <Link href={`/products/${item.productId}`} aria-label={item.name}>
-            {image ? (
-              <img src={image} alt="" className="bg-muted h-72 w-full object-cover" />
-            ) : (
-              <div className="bg-muted h-72 w-full" />
-            )}
-          </Link>
-          <WishlistButton
-            productId={item.productId}
-            name={item.name}
-            className="absolute top-0 right-0 text-white"
-          />
-        </div>
-        <div className="flex h-14 items-center justify-between border px-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={item.quantity === 1 ? `Remove ${item.name}` : `Remove one ${item.name}`}
-            onClick={() => setQuantity(item.productId, item.quantity - 1)}
-          >
-            {item.quantity === 1 ? <Trash2 /> : <Minus />}
-          </Button>
-          <span className="text-sm tabular-nums" aria-label="Quantity">
-            {item.quantity}
-          </span>
-          <Button
-            variant="ghost"
-            size="icon"
-            aria-label={`Add one ${item.name}`}
-            onClick={() => setQuantity(item.productId, item.quantity + 1)}
-          >
-            <Plus />
-          </Button>
-        </div>
+    <li className={cn('space-y-3 border p-3', featured && 'xl:col-span-2')}>
+      <div className="relative">
+        <Link href={`/products/${item.productId}`} aria-label={item.name}>
+          {image ? (
+            <img src={image} alt="" className="bg-muted h-72 w-full object-cover" />
+          ) : (
+            <div className="bg-muted h-72 w-full" />
+          )}
+        </Link>
+        <WishlistButton
+          productId={item.productId}
+          name={item.name}
+          className="absolute top-0 right-0 text-white"
+        />
       </div>
-      <div className="min-w-0 space-y-0.5 text-xs">
+      <div className="space-y-0.5 text-xs">
         <p>TESTAGENT</p>
         <Link
           href={`/products/${item.productId}`}
@@ -64,6 +51,27 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
           {item.name}
         </Link>
         <p className="text-sm font-semibold">{formatPrice(item.priceCents * item.quantity)}</p>
+      </div>
+      <div className="flex h-14 items-center justify-between border px-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={item.quantity === 1 ? `Remove ${item.name}` : `Remove one ${item.name}`}
+          onClick={() => setQuantity(item.productId, item.quantity - 1)}
+        >
+          {item.quantity === 1 ? <Trash2 /> : <Minus />}
+        </Button>
+        <span className="text-sm tabular-nums" aria-label="Quantity">
+          {item.quantity}
+        </span>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label={`Add one ${item.name}`}
+          onClick={() => setQuantity(item.productId, item.quantity + 1)}
+        >
+          <Plus />
+        </Button>
       </div>
     </li>
   );
@@ -87,11 +95,12 @@ export function BagView({ products }: { products: Product[] }) {
               {!user && <p>Sign in to save or access already saved items in your shopping bag.</p>}
             </div>
           ) : (
-            <ul>
-              {items.map((item) => (
+            <ul className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+              {items.map((item, index) => (
                 <BagLine
                   key={item.productId}
                   item={item}
+                  featured={index === 0}
                   image={products.find((product) => product.id === item.productId)?.images[0]}
                 />
               ))}
