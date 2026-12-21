@@ -1,5 +1,6 @@
 'use client';
 
+import { User } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -23,12 +24,18 @@ export function AccountMenu() {
   const status = useAuthStore((state) => state.status);
   const setUser = useAuthStore((state) => state.setUser);
 
-  if (status === 'unknown') return <Skeleton className="h-8 w-20" />;
+  if (status === 'unknown') return <Skeleton className="size-8" />;
 
   if (!user) {
     return (
-      <Button render={<Link href="/login" />} nativeButton={false} variant="ghost" size="sm">
-        Sign in
+      <Button
+        render={<Link href="/login" />}
+        nativeButton={false}
+        variant="ghost"
+        size="icon"
+        aria-label="Sign in"
+      >
+        <User />
       </Button>
     );
   }
@@ -42,12 +49,15 @@ export function AccountMenu() {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
-        {user.name}
+      <DropdownMenuTrigger
+        render={<Button variant="ghost" size="icon" aria-label={`Account of ${user.name}`} />}
+      >
+        <User />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuGroup>
-          <DropdownMenuLabel>{user.email}</DropdownMenuLabel>
+          <DropdownMenuLabel>{user.name}</DropdownMenuLabel>
+          <DropdownMenuLabel className="font-normal">{user.email}</DropdownMenuLabel>
         </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem onClick={onSignOut}>Sign out</DropdownMenuItem>

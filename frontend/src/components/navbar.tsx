@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { AccountMenu } from '@/features/auth/components/account-menu';
-import { CartSheet } from '@/features/cart/components/cart-sheet';
+import { BagLink } from '@/features/cart/components/bag-link';
 import { categoriesOf, categoryHref } from '@/features/products/categories';
 import type { Product } from '@/features/products/types';
 import { MobileMenu } from './mobile-menu';
@@ -32,7 +32,7 @@ export function Navbar({ products }: { products: Product[] }) {
         </ul>
         <div className="ml-auto flex items-center gap-1">
           <AccountMenu />
-          <CartSheet />
+          <BagLink />
         </div>
       </nav>
     </header>
