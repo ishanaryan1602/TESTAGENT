@@ -4,7 +4,13 @@ import { SiteFooter } from '@/components/site-footer';
 import { fetchProducts } from '@/features/products/api';
 import { categoriesOf } from '@/features/products/categories';
 
-export default async function ShopLayout({ children }: { children: ReactNode }) {
+export default async function ShopLayout({
+  children,
+  modal,
+}: {
+  children: ReactNode;
+  modal: ReactNode;
+}) {
   // The navbar lists the categories, so every shop page reads the catalogue once.
   const products = await fetchProducts();
 
@@ -13,6 +19,7 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
       <Navbar products={products} />
       <main className="w-full p-4">{children}</main>
       <SiteFooter categories={categoriesOf(products)} />
+      {modal}
     </div>
   );
 }

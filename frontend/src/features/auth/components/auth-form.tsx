@@ -27,7 +27,16 @@ const COPY = {
   },
 } as const;
 
-export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
+/** `modal` is true when the form opens over a shop page, so closing it goes back to that page. */
+export function AuthForm({
+  mode,
+  next,
+  modal = false,
+}: {
+  mode: AuthMode;
+  next: string;
+  modal?: boolean;
+}) {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
   const [pending, setPending] = useState(false);
@@ -91,8 +100,9 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
           {copy.title}
         </h1>
         <Button
-          render={<Link href="/" />}
-          nativeButton={false}
+          {...(modal
+            ? { onClick: () => router.back() }
+            : { render: <Link href="/" />, nativeButton: false })}
           variant="ghost"
           size="icon"
           aria-label="Close"
