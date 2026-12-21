@@ -12,7 +12,7 @@ export function ProductCard({ product }: { product: Product }) {
           src={product.imageUrl}
           alt=""
           loading="lazy"
-          className="block aspect-[1.27] w-full object-cover object-center"
+          className="block aspect-[2] w-full object-cover object-center"
         />
       </Link>
       <CardContent className="flex h-full flex-col gap-4 pb-6">

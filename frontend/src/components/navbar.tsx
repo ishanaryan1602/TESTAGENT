@@ -22,7 +22,7 @@ export function Navbar({ products }: { products: Product[] }) {
     <header className="bg-background sticky top-0 z-40 border-b">
       <nav
         aria-label="Main"
-        className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4"
+        className="flex h-16 w-full items-center justify-between gap-4 px-4"
       >
         <div className="flex items-center gap-2">
           <MobileMenu products={products} />
