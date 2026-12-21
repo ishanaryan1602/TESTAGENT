@@ -9,7 +9,7 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
   return (
     <>
       <Navbar products={products} />
-      <main className="mx-auto w-full max-w-7xl p-4">{children}</main>
+      <main className="w-full p-4">{children}</main>
     </>
   );
 }

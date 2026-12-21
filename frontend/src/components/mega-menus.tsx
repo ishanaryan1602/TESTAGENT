@@ -66,7 +66,7 @@ function Panel({
 function MegaMenu({ className, children }: { className?: string; children: ReactNode }) {
   return (
     <div className="w-screen">
-      <div className={cn('mx-auto max-w-7xl p-4', className)}>{children}</div>
+      <div className={cn('p-4', className)}>{children}</div>
     </div>
   );
 }
