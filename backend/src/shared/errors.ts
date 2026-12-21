@@ -23,3 +23,21 @@ export class NotFoundError extends AppError {
     super(StatusCodes.NOT_FOUND, 'NOT_FOUND', message);
   }
 }
+
+export class ValidationError extends AppError {
+  constructor(details: ErrorDetail[], message = 'Invalid request') {
+    super(StatusCodes.BAD_REQUEST, 'VALIDATION_ERROR', message, details);
+  }
+}
+
+export class UnauthorizedError extends AppError {
+  constructor(message = 'Authentication required') {
+    super(StatusCodes.UNAUTHORIZED, 'UNAUTHORIZED', message);
+  }
+}
+
+export class ConflictError extends AppError {
+  constructor(message: string) {
+    super(StatusCodes.CONFLICT, 'CONFLICT', message);
+  }
+}
