@@ -4,7 +4,9 @@ import { closeLogger, getLogger } from './shared/logger';
 
 const log = getLogger('server');
 
-const server = composeApp().listen(config.PORT, () => {
+const { app, close } = composeApp();
+
+const server = app.listen(config.PORT, () => {
   log.info('server started', { port: config.PORT, env: config.NODE_ENV });
 });
 
@@ -20,7 +22,11 @@ function shutdown(reason: string, exitCode: number): void {
   setTimeout(() => process.exit(1), 10_000).unref();
 
   server.close(() => {
-    void closeLogger().then(() => process.exit(exitCode));
+    // Close the database first so its last log lines are flushed with the others.
+    void close()
+      .catch((error: Error) => log.error(error.message, { code: 'DB_DISCONNECT_FAILED', stack: error.stack }))
+      .then(() => closeLogger())
+      .then(() => process.exit(exitCode));
   });
   server.closeIdleConnections();
 }
