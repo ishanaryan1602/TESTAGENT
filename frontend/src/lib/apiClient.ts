@@ -7,7 +7,8 @@ const log = getLogger('api-client');
 
 export interface ApiRequestOptions {
   requestId: string;
-  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
+  /** The BFF context carries the browser's method as a plain string, and the context is passed in as the options. */
+  method?: string;
   body?: unknown;
   token?: string;
 }
@@ -59,7 +60,11 @@ export async function apiRequest<T>(
 
   const parsed: unknown = await response.json().catch(() => null);
   if (!isApiResponse(parsed)) {
-    return upstreamFailure('UPSTREAM_INVALID_RESPONSE', 'The API sent an unexpected response', requestId);
+    return upstreamFailure(
+      'UPSTREAM_INVALID_RESPONSE',
+      'The API sent an unexpected response',
+      requestId,
+    );
   }
 
   // The API's own envelope is trusted once it has the right shape. Reshaping happens in the BFF.
