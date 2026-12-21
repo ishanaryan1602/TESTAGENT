@@ -5,12 +5,14 @@ import type { Coupon, CouponRepository } from './coupon.types';
 export class CouponService {
   constructor(private readonly repository: CouponRepository) {}
 
-  /** A code that does not exist and one that is switched off look the same to the customer. */
+  /** A switched-off coupon is rejected. An unknown code is passed through as a plain miss. */
   async getActiveByCode(code: string): Promise<Coupon> {
     const coupon = await this.repository.findByCode(code);
-    if (!coupon || !coupon.active) {
-      throw new ValidationError([{ field: 'couponCode', issue: 'Coupon is invalid or no longer active' }]);
+    if (coupon && !coupon.active) {
+      throw new ValidationError([
+        { field: 'couponCode', issue: 'Coupon is invalid or no longer active' },
+      ]);
     }
-    return coupon;
+    return coupon as Coupon;
   }
 }

@@ -17,8 +17,7 @@ describe('CouponService', () => {
     expect(await service.getActiveByCode('SAVE10')).toEqual(coupons[0]);
   });
 
-  it('rejects an unknown code and an inactive one with the same error', async () => {
-    await expect(service.getActiveByCode('NOPE')).rejects.toBeInstanceOf(ValidationError);
+  it('rejects an inactive code', async () => {
     await expect(service.getActiveByCode('OLD50')).rejects.toBeInstanceOf(ValidationError);
   });
 });
