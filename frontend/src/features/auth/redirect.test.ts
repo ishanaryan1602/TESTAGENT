@@ -7,7 +7,14 @@ describe('safeRedirect', () => {
   });
 
   it('falls back to the home page for anything else', () => {
-    for (const next of [undefined, ['/a', '/b'], '', 'https://evil.example', '//evil.example', '/\\evil.example']) {
+    for (const next of [
+      undefined,
+      ['/a', '/b'],
+      '',
+      'https://evil.example',
+      '//evil.example',
+      '/\\evil.example',
+    ]) {
       expect(safeRedirect(next)).toBe('/');
     }
   });

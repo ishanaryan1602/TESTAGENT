@@ -31,6 +31,14 @@
     --color-secondary-foreground: var(--secondary-foreground);
     --color-secondary: var(--secondary);
     --color-primary-foreground: var(--primary-foreground);
+    --color-promo: var(--promo);
+    --color-promo-foreground: var(--promo-foreground);
+    --color-tint-1: var(--tint-1);
+    --color-tint-2: var(--tint-2);
+    --color-tint-3: var(--tint-3);
+    --color-tint-4: var(--tint-4);
+    --color-tint-5: var(--tint-5);
+    --color-tint-foreground: var(--tint-foreground);
     --color-primary: var(--primary);
     --color-popover-foreground: var(--popover-foreground);
     --color-popover: var(--popover);
@@ -54,6 +62,15 @@
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
+    /* Banner colour and the soft backgrounds of product tiles. The tile text stays dark in both themes. */
+    --promo: oklch(0.89 0.18 95);
+    --promo-foreground: oklch(0.2 0 0);
+    --tint-1: oklch(0.96 0.04 165);
+    --tint-2: oklch(0.96 0.03 65);
+    --tint-3: oklch(0.95 0.04 10);
+    --tint-4: oklch(0.95 0.03 240);
+    --tint-5: oklch(0.93 0 0);
+    --tint-foreground: oklch(0.2 0 0);
     --primary: oklch(0.205 0 0);
     --primary-foreground: oklch(0.985 0 0);
     --secondary: oklch(0.97 0 0);

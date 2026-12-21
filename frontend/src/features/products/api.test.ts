@@ -7,6 +7,7 @@ const apiProduct: ApiProduct = {
   name: 'Shirt',
   description: 'Cotton',
   priceCents: 129900,
+  category: 'Clothing',
   imageUrl: null,
   compareAtPriceCents: null,
   highlights: [],

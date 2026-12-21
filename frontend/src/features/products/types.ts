@@ -15,6 +15,7 @@ export interface ApiProduct {
   name: string;
   description: string;
   priceCents: number;
+  category: string;
   imageUrl: string | null;
   compareAtPriceCents: number | null;
   highlights: string[];
@@ -29,6 +30,7 @@ export interface Product {
   name: string;
   description: string;
   priceCents: number;
+  category: string;
   imageUrl: string;
   priceLabel: string;
   /** The old price, shown struck through, or null when the product is not discounted. */

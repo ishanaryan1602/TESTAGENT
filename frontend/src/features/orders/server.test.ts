@@ -30,7 +30,9 @@ describe('handleCreateOrder', () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValue(
-        new Response(JSON.stringify({ success: true, data: apiOrder, requestId: 'r1' }), { status: 201 }),
+        new Response(JSON.stringify({ success: true, data: apiOrder, requestId: 'r1' }), {
+          status: 201,
+        }),
       );
     vi.stubGlobal('fetch', fetchMock);
     const cart = { items: [{ productId: 'p1', quantity: 1 }], couponCode: 'SAVE10' };

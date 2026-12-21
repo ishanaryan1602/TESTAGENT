@@ -81,8 +81,16 @@ export function AuthForm({ mode, next }: { mode: AuthMode; next: string }) {
       <CardContent>
         <form onSubmit={onSubmit} noValidate>
           <FieldGroup>
-            {mode === 'register' && <TextField name="name" label="Full name" autoComplete="name" error={errors.name} />}
-            <TextField name="email" label="Email" type="email" autoComplete="email" error={errors.email} />
+            {mode === 'register' && (
+              <TextField name="name" label="Full name" autoComplete="name" error={errors.name} />
+            )}
+            <TextField
+              name="email"
+              label="Email"
+              type="email"
+              autoComplete="email"
+              error={errors.email}
+            />
             <TextField
               name="password"
               label="Password"

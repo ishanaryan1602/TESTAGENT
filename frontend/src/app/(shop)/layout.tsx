@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navbar } from '@/components/navbar';
+import { SiteFooter } from '@/components/site-footer';
 import { fetchProducts } from '@/features/products/api';
 
 export default async function ShopLayout({ children }: { children: ReactNode }) {
@@ -10,6 +11,7 @@ export default async function ShopLayout({ children }: { children: ReactNode }) 
     <>
       <Navbar products={products} />
       <main className="w-full p-4">{children}</main>
+      <SiteFooter />
     </>
   );
 }

@@ -15,6 +15,7 @@ export function toProduct(product: ApiProduct): Product {
     name: product.name,
     description: product.description,
     priceCents: product.priceCents,
+    category: product.category,
     imageUrl,
     priceLabel: formatPrice(product.priceCents),
     compareAtPriceLabel:

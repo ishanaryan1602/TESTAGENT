@@ -14,7 +14,7 @@ const FACTS = [
 /** The box beside the details with the price, delivery and the buy buttons. */
 export function ProductBuyBox({ product }: { product: Product }) {
   return (
-    <Card className="lg:sticky lg:top-20">
+    <Card className="lg:sticky lg:top-24">
       <CardContent className="space-y-4">
         <p className="text-2xl font-semibold">{product.priceLabel}</p>
         <div className="space-y-1 text-sm">
