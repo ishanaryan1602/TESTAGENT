@@ -1,0 +1,20 @@
+# Local Postgres for development. Data lives in the named volume, so it survives restarts.
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: testagent
+      POSTGRES_PASSWORD: testagent
+      POSTGRES_DB: testagent
+    ports:
+      - '5432:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U testagent -d testagent']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  db-data:
