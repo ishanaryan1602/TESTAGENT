@@ -17,7 +17,7 @@ function BagLine({ item, image }: { item: CartItem; image: string | undefined })
   const setQuantity = useCartStore((state) => state.setQuantity);
 
   return (
-    <li className="bg-background space-y-3 p-3 shadow-lg ring-1 ring-black/5">
+    <li className="bg-background space-y-3 p-3">
       <div className="relative">
         <Link href={`/products/${item.productId}`} aria-label={item.name}>
           {image ? (
