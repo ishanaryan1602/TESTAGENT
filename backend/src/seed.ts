@@ -6,20 +6,18 @@ import { createPrisma } from './shared/prisma';
 // Free photos from Pexels, in the order of the products below.
 const BRAND = 'Linden & Co.';
 
-const PEXELS_IDS = [
-  [6046231, 12039633, 5746087, 37704850],
-  [9088788, 8249067, 15476977, 19850116],
-  [1456705, 29096399, 29096394, 40239444],
-  [1188649, 7879832, 7879851, 11031198],
-  [7417547, 37893956, 8457653, 16703772],
-  [1112598, 284951, 38986380, 20398191],
+// Landscape photos only. Every id is used once, so no picture repeats across products.
+const PHOTO_IDS = [
+  [10, 11, 13, 14],
+  [15, 16, 17, 18],
+  [19, 28, 29, 37],
+  [38, 42, 43, 47],
+  [48, 49, 54, 56],
+  [58, 59, 62, 63],
 ] as const;
 
 const pictures = (n: number): string[] =>
-  PEXELS_IDS[n - 1].map(
-    (id) =>
-      `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`,
-  );
+  PHOTO_IDS[n - 1].map((id) => `https://picsum.photos/id/${id}/1200/800`);
 
 interface Details {
   design: string;
