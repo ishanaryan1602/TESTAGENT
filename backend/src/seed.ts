@@ -15,7 +15,7 @@ const PHOTO_IDS = [
 ] as const;
 
 const pictures = (n: number): string[] =>
-  PHOTO_IDS[n - 1].map((id) => `https://picsum.photos/id/${id}/1200/800`);
+  (PHOTO_IDS[n - 1] ?? []).map((id) => `https://picsum.photos/id/${id}/1200/800`);
 
 interface Details {
   design: string;
@@ -716,7 +716,7 @@ const catalogueProducts = catalogue.map((row, index) => {
       dimensions: row.dimensions,
       weight: row.weight,
       details: row.details,
-      care: CARE[row.category] ?? CARE.Home,
+      care: CARE[row.category] ?? CARE['Home'] ?? '',
     }),
   };
 });
